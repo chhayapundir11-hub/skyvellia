@@ -1,31 +1,51 @@
 import { CONTACT } from "./config.js";
-import { PATTERNS, CUSTOM, EXTRAS, EXAMPLES } from "./data.js";
+import { PATTERNS, CUSTOM, EXTRAS, EXAMPLES, PASSAGES } from "./data.js";
 import { load, matchIdea, searchPassages } from "./ai.js";
 import { drawMock } from "./mock.js";
+import { Flock, outline, wordPoints } from "./flock.js";
+import { wind, route, fly, stepsRoute, perch, pass, faqBird, wings } from "./play.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const scrollTo = (n) => n.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
 
-/* ---------- Sketch stage ---------- */
-const mock = $("[data-mock]"), reveal = $("[data-reveal]"), caption = $("[data-caption]");
+/* ---------- Sky and sketch stage ---------- */
+const hero = $("[data-hero]"), mock = $("[data-mock]"), reveal = $("[data-reveal]"), caption = $("[data-caption]");
+const small = matchMedia("(max-width: 60rem)");
 let shown = "", raf = 0;
 
-function setReveal(v) { mock.style.setProperty("--reveal", v / 100); reveal.value = v; }
+// The flock circles the gap between the headline and the sketch, and the sky above the sketch.
+const flockCanvas = $("[data-flock]");
+const flock = new Flock(flockCanvas, {
+  count: small.matches ? 34 : 76,
+  colors: ["#fff", "oklch(0.87 0.085 8)", "oklch(0.87 0.15 85)", "#fff"],
+  listen: hero, spread: small.matches ? [1.1, 0.3] : [1.5, 0.7],
+  // On phones it stays in the gap above the sketch, around the sun, so it never crosses the text.
+  home: (t, w, h) => small.matches ? [w * (0.5 + 0.24 * Math.sin(t * 0.4)), $("[data-stage]").offsetTop - 62 + 10 * Math.sin(t * 0.7)] : [w * (0.6 + 0.2 * Math.sin(t * 0.33)), h * (0.17 + 0.05 * Math.sin(t * 0.8))],
+});
 
+function setReveal(v) { hero.style.setProperty("--reveal", v / 100); reveal.value = v; }
+
+/** The flock lands on the lines of the wireframe, then the sun comes up and the screen is finished. */
 function playReveal() {
   cancelAnimationFrame(raf);
   if (calm.matches || document.hidden) return setReveal(100);
-  const start = performance.now(), hold = 450, run = 1300;
   setReveal(0);
+  const boxes = [mock, ...mock.querySelectorAll(".wire :is(.cta, .chip, .slot, .art, .msg, .go, .side, .m-map, .bar i)")].map((n) => n.getBoundingClientRect()).filter((r) => r.width > 24);
+  flockCanvas.classList.add("front");
+  flock.gather(outline(boxes, flockCanvas.getBoundingClientRect(), small.matches ? 26 : 34));
+  const start = performance.now(), hold = 1250, run = 1500;
+  let away = false;
   const tick = (now) => {
     const p = Math.min(Math.max((now - start - hold) / run, 0), 1);
-    setReveal(100 * (1 - Math.pow(1 - p, 4)));
+    if (p > 0 && !away) { away = true; flock.release(420); setTimeout(() => flockCanvas.classList.remove("front"), 900); }
+    setReveal(100 * (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2));
     if (p < 1) raf = requestAnimationFrame(tick);
   };
   raf = requestAnimationFrame(tick);
 }
+const stopReveal = () => { cancelAnimationFrame(raf); if (flock.gathered) flock.release(300); flockCanvas.classList.remove("front"); };
 
 function sketch(pattern, brand, isExample) {
   const key = pattern.id + brand;
@@ -34,13 +54,45 @@ function sketch(pattern, brand, isExample) {
   caption.textContent = (isExample ? "Example sketch: " : "First sketch: ") + title.replace(/^hR/, "HR").replace(/^saaS/i, "SaaS") + ". Names and numbers are sample content.";
 }
 
-reveal.addEventListener("input", () => { cancelAnimationFrame(raf); setReveal(Number(reveal.value)); });
-mock.addEventListener("pointerdown", (e) => { cancelAnimationFrame(raf); mock.setPointerCapture(e.pointerId); drag(e); });
-mock.addEventListener("pointermove", (e) => { if (mock.hasPointerCapture(e.pointerId)) drag(e); });
-function drag(e) {
+reveal.addEventListener("input", () => { stopReveal(); setReveal(Number(reveal.value)); });
+$("[data-sun]").addEventListener("click", playReveal);
+
+// Drag across the sketch to compare. A tap without dragging uses the sketched screen itself.
+let grab = null;
+mock.addEventListener("pointerdown", (e) => { grab = { x: e.clientX, node: e.target }; mock.setPointerCapture(e.pointerId); });
+mock.addEventListener("pointermove", (e) => {
+  if (!grab || (!grab.moved && Math.abs(e.clientX - grab.x) < 6)) return;
+  if (!grab.moved) { grab.moved = true; stopReveal(); }
   const r = mock.getBoundingClientRect();
   setReveal(Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1) * 100);
+});
+mock.addEventListener("pointerup", () => { if (grab && !grab.moved) tap(grab.node); grab = null; });
+mock.addEventListener("pointercancel", () => (grab = null));
+
+function tap(node) {
+  const hit = node.closest(".done :is(.slot, .chip, .tile, .go, .cta, .msg, .tr, .pin)");
+  if (!hit || hit.classList.contains("off")) return;
+  hit.classList.remove("tap"); void hit.offsetWidth; hit.classList.add("tap");
+  if (hit.matches(".slot, .chip")) {
+    hit.parentElement.querySelector(".on")?.classList.remove("on"); hit.classList.add("on");
+    const when = [...mock.querySelectorAll(".done .m-fields .row")].find((r) => r.firstChild.textContent === "When");
+    const day = mock.querySelector(".done .chip.on"), time = mock.querySelector(".done .slot.on");
+    if (when && day && time) when.querySelector(":scope > :last-child .t").textContent = day.textContent + ", " + time.textContent;
+  }
+  if (hit.matches(".go")) hit.querySelector(".t").textContent = "Done, it works";
 }
+
+hero.addEventListener("pointermove", (e) => {
+  if (e.pointerType === "touch" || calm.matches || small.matches) return;
+  mock.style.setProperty("--ry", (e.clientX / innerWidth - 0.5) * 7 + "deg");
+  mock.style.setProperty("--rx", (0.5 - e.clientY / innerHeight) * 5 + "deg");
+});
+hero.addEventListener("pointerleave", () => { mock.style.setProperty("--ry", "0deg"); mock.style.setProperty("--rx", "0deg"); });
+
+const top = $("[data-top]");
+const onScroll = () => top.classList.toggle("stuck", scrollY > 24);
+for (const ev of ["scroll", "load", "pageshow"]) addEventListener(ev, onScroll, { passive: true });
+onScroll();
 
 /* ---------- Planner ---------- */
 const idea = $("#idea"), status = $("[data-planner-status]"), planBox = $("#plan"), closest = $("[data-closest]");
@@ -101,7 +153,7 @@ async function runPlanner(text) {
   // On phones the sketch sits below the form: show it, with the plan right under it.
   if (matchMedia("(max-width: 60rem)").matches) { scrollTo($("[data-stage]")); return; }
   // On wide screens the sketch is already in view. Let it finish, then move to the plan.
-  await wait(calm.matches ? 0 : 1700);
+  await wait(calm.matches ? 0 : 3100);
   if (scrollY < innerHeight * 0.9) { scrollTo(planBox); planBox.focus({ preventScroll: true }); }
 }
 
@@ -190,46 +242,72 @@ document.querySelectorAll("[data-to-form]").forEach((a) => a.addEventListener("c
   lead.elements.name.focus({ preventScroll: true });
 }));
 
-/* ---------- Demo 1: approval flow ---------- */
+/* ---------- Demo 1: the invoice that flies ---------- */
 const amount = $("#amount"), stepsBox = $("[data-flow-steps]"), result = $("[data-flow-result]"), flowForm = $("[data-flow-form]");
+const plane = $("[data-plane]"), routeBox = $("[data-route]");
 const rupees = (n) => "₹" + Number(n).toLocaleString("en-IN");
 const FLOW = ["Email arrives with a PDF bill", "Bill is read: supplier, amount, tax", "Matched to purchase order", "Rule checks the amount", "Entered in accounts", "Supplier is told the payment date"];
-stepsBox.append(...FLOW.map((t) => Object.assign(document.createElement("li"), { textContent: t })));
+stepsBox.append(...FLOW.map((t) => {
+  const li = document.createElement("li");
+  li.append(Object.assign(document.createElement("i"), { className: "stop-dot", ariaHidden: "true" }), Object.assign(document.createElement("div"), { textContent: t }));
+  return li;
+}));
 amount.addEventListener("input", () => ($("[data-amount]").textContent = rupees(amount.value)));
+const line = route(routeBox, () => [...stepsBox.querySelectorAll(".stop-dot")]);
+const SHEET = "polygon(0 0, 50% 0, 100% 0, 100% 100%, 0 100%, 0 50%)", DART = "polygon(0 5%, 50% 27%, 100% 50%, 100% 50%, 0 95%, 22% 50%)";
+
+/** The paper lifts off the form, folds into a plane and lands on the first stop. */
+async function fold() {
+  const [x, y] = line.pts[0], o = routeBox.getBoundingClientRect(), f = flowForm.getBoundingClientRect();
+  plane.className = "plane out";
+  plane.style.transform = `translate(${x}px, ${y}px)`;
+  if (calm.matches || document.hidden) return;
+  const from = `translate(${f.left + f.width / 2 - o.left}px, ${f.top + f.height / 2 - o.top}px)`;
+  await plane.animate([
+    { transform: from + ` rotate(2deg) scale(${f.width / 51}, ${f.height / 42})`, clipPath: SHEET },
+    { transform: from + " rotate(-14deg) scale(2.6)", clipPath: DART, offset: 0.4 },
+    { transform: `translate(${x}px, ${y}px) rotate(0deg) scale(1)`, clipPath: DART },
+  ], { duration: 1150, easing: "cubic-bezier(0.45, 0, 0.2, 1)" }).finished.catch(() => {});
+}
 
 let flowRun = 0;
 flowForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const run = ++flowRun, value = Number(amount.value), items = [...stepsBox.children];
-  items.forEach((li, i) => { li.className = ""; li.textContent = FLOW[i]; });
-  result.textContent = "Running…";
-  const pace = calm.matches ? 0 : 520;
+  const run = ++flowRun, value = Number(amount.value), items = [...stepsBox.children], say = (i, t) => (items[i].lastChild.textContent = t);
+  items.forEach((li, i) => { li.className = ""; say(i, FLOW[i]); });
+  line.segs.forEach((s) => s.setAttribute("class", ""));
+  result.textContent = "In the air…";
+  // On phones the route is below the form, so follow the plane.
+  if (small.matches) scrollTo(routeBox);
+  await fold();
   for (let i = 0; i < items.length; i++) {
+    if (run !== flowRun) return;
+    if (i) { await fly(plane, line.segs[i - 1], 620); if (run !== flowRun) return; line.segs[i - 1].setAttribute("class", "ok"); }
     items[i].className = "now";
-    await wait(pace);
+    await wait(calm.matches ? 0 : 260);
     if (run !== flowRun) return;
     if (i === 3) {
-      if (value <= 50000) items[i].textContent = `${rupees(value)} is within the limit, approved by rule`;
+      if (value <= 50000) say(i, `${rupees(value)} is within the limit, approved by rule`);
       else {
-        items[i].textContent = `${rupees(value)} is above ₹50,000, a manager must decide`;
+        say(i, `${rupees(value)} is above ₹50,000, a manager must decide`);
         result.textContent = "Waiting for you. You are the manager now.";
-        const yes = await decision(items[i]);
+        const yes = await decision(items[i].lastChild);
         if (run !== flowRun) return;
         if (!yes) {
-          items[i].className = "stop";
-          items[i].textContent = `${rupees(value)} rejected by manager`;
+          items[i].className = "stop"; plane.classList.add("down");
+          say(i, `${rupees(value)} rejected by manager`);
           result.textContent = "Stopped. The supplier gets a polite note and the reason is saved.";
           return;
         }
-        items[i].textContent = `${rupees(value)} approved by manager`;
-        result.textContent = "Running…";
+        say(i, `${rupees(value)} approved by manager`);
+        result.textContent = "In the air…";
       }
     }
     items[i].className = "ok";
   }
-  result.textContent = value <= 50000 ? "Done. Nobody had to touch it." : "Done. One tap from a manager, the rest was automatic.";
+  result.textContent = value <= 50000 ? "Landed. Nobody had to touch it." : "Landed. One tap from a manager, the rest was automatic.";
 });
-function decision(li) {
+function decision(node) {
   return new Promise((done) => {
     const row = document.createElement("div");
     row.className = "decide";
@@ -238,33 +316,54 @@ function decision(li) {
       b.addEventListener("click", () => done(val));
       row.append(b);
     }
-    li.append(row);
+    node.append(row);
   });
 }
 
-/* ---------- Demo 2: ask this page ---------- */
-const answer = $("[data-answer]"), question = $("#question");
+/* ---------- Demo 2: ask the stars ---------- */
+const answer = $("[data-answer]"), question = $("#question"), heaven = $("[data-heaven]");
+const SPOTS = [[13, 13], [38, 9], [64, 12], [88, 17], [16, 40], [84, 45], [12, 68], [33, 87], [58, 89], [85, 74], [35, 29]];
+const lines = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+lines.setAttribute("aria-hidden", "true");
+const you = Object.assign(document.createElement("span"), { className: "you", textContent: "You" });
+const stars = new Map(PASSAGES.map(([title, text], i) => {
+  const b = Object.assign(document.createElement("button"), { type: "button", className: "star" });
+  b.append(Object.assign(document.createElement("span"), { textContent: title }));
+  b.style.left = SPOTS[i][0] + "%"; b.style.top = SPOTS[i][1] + "%";
+  b.addEventListener("click", () => {
+    join([{ title, s: 0.7 }]);
+    answer.replaceChildren(para("ans-text", text), para("ans-src", "Star: " + title));
+  });
+  return [title, { b, at: SPOTS[i] }];
+}));
+heaven.append(lines, ...[...stars.values()].map((x) => x.b), you);
+
+/** Light the closest stars and draw a line to each. Thicker line, closer match. */
+function join(top) {
+  heaven.classList.add("asked");
+  stars.forEach(({ b }, title) => { b.classList.remove("hot"); b.style.setProperty("--s", 0.25); b.firstChild.textContent = title; });
+  lines.replaceChildren(...top.map(({ title, s, pct }, i) => {
+    const { b, at } = stars.get(title), l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    b.classList.add("hot"); b.style.setProperty("--s", Math.max(0.3, Math.min(s, 1)));
+    if (pct) b.firstChild.textContent = `${title} ${pct}`;
+    for (const [k, v] of [["x1", "50%"], ["y1", "50%"], ["x2", at[0] + "%"], ["y2", at[1] + "%"], ["pathLength", "1"]]) l.setAttribute(k, v);
+    l.style.setProperty("--s", s); l.style.setProperty("--d", i * 0.14 + "s");
+    return l;
+  }));
+}
+
 async function ask(q) {
   q = q.trim();
   if (!q) return;
   question.value = q;
-  answer.replaceChildren(para("ans-wait", "Searching…"));
+  answer.replaceChildren(para("ans-wait", "Searching the sky…"));
   await Promise.race([load().catch(() => {}), wait(6000)]);
   const { ranked, found, by } = searchPassages(q);
-  const kids = found
-    ? [para("ans-text", ranked[0].text), para("ans-src", "Source: " + ranked[0].title)]
-    : [para("ans-text", "Nothing on this page answers that, so I will not guess."), para("ans-src", "Closest passage: " + ranked[0].title)];
-  const list = document.createElement("ul");
-  list.className = "ans-scores";
-  list.setAttribute("aria-label", "Closest passages");
-  for (const r of ranked.slice(0, 3)) {
-    const li = document.createElement("li");
-    li.style.setProperty("--s", Math.max(0, Math.min(r.s, 1)));
-    li.append(Object.assign(document.createElement("span"), { textContent: r.title }), Object.assign(document.createElement("span"), { textContent: Math.round(Math.max(0, r.s) * 100) + "% match" }));
-    list.append(li);
-  }
-  kids.push(list, para("ans-by", by === "model" ? "Searched by the AI model in your browser." : "The AI model could not load here, so this was a keyword search."));
-  answer.replaceChildren(...kids);
+  join(ranked.slice(0, 3).map((r) => ({ ...r, s: Math.max(0.05, r.s) * (found ? 1 : 0.4), pct: Math.round(Math.max(0, r.s) * 100) + "%" })));
+  answer.replaceChildren(
+    para("ans-text", found ? ranked[0].text : "Nothing here answers that, so I will not guess."),
+    para("ans-src", (found ? "Source: " : "Closest star: ") + ranked[0].title + ", " + Math.round(Math.max(0, ranked[0].s) * 100) + "% match"),
+    para("ans-by", by === "model" ? "Searched by the AI model in your browser." : "The AI model could not load here, so this was a keyword search."));
 }
 const para = (cls, text) => Object.assign(document.createElement("p"), { className: cls, textContent: text });
 $("[data-ask-form]").addEventListener("submit", (e) => { e.preventDefault(); ask(question.value); });
@@ -273,3 +372,24 @@ chips($("[data-ask-chips]"), ["Are you AWS certified?", "How much does an app co
 
 /* ---------- First view ---------- */
 sketch(PATTERNS[0], "Your clinic", true);
+document.querySelectorAll("[data-wind]").forEach((n) => wind(n, n.closest("footer") ? { reach: innerWidth * 0.15 } : { reach: Math.min(170, innerWidth * 0.2) }));
+perch(); faqBird(); wings(); stepsRoute();
+pass((name) => {
+  lead.elements.name.value = name;
+  scrollTo(plan ? lead : $("#contact"));
+  lead.elements.reach.focus({ preventScroll: true });
+});
+
+/* ---------- The flock says hello ---------- */
+const helloCanvas = $("[data-hello]");
+const hello = new Flock(helloCanvas, {
+  count: small.matches ? 190 : 300, size: small.matches ? [3.6, 4.4] : [5.6, 6.8],
+  colors: ["#fff", "oklch(0.87 0.085 8)", "#fff", "oklch(0.87 0.15 85)"],
+  follow: false, home: (t, w, h) => [w * 0.5, h * 0.5],
+});
+hello.push = true;
+const spell = () => hello.gather(wordPoints("hello", hello.w, hello.h, hello.birds.length));
+hello.onresize = () => hello.gathered && spell();
+document.fonts.load('800 80px "Anek Latin"').catch(() => {}).then(() => {
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) spell(); }, { threshold: 0.35 }).observe(helloCanvas);
+});
