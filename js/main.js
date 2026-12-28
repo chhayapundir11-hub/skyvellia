@@ -2,11 +2,11 @@ import { CONTACT } from "./config.js";
 import { PATTERNS, CUSTOM, EXTRAS, EXAMPLES, PASSAGES } from "./data.js";
 import { load, matchIdea, searchPassages } from "./ai.js";
 import { drawMock } from "./mock.js";
-import { Flock, outline, wordPoints } from "./flock.js";
-import { wind, route, fly, stepsRoute, perch, pass, faqBird, wings } from "./play.js";
+import { calm, motionSwitch, whenSeen, takeOff, hop } from "./motion.js?v=3";
+import { Flock, outline, wordPoints } from "./flock.js?v=3";
+import { wind, route, fly, stepsRoute, perch, pass, faqBird, wings } from "./play.js?v=3";
 
 const $ = (s, r = document) => r.querySelector(s);
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const scrollTo = (n) => n.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
 
@@ -15,14 +15,19 @@ const hero = $("[data-hero]"), mock = $("[data-mock]"), reveal = $("[data-reveal
 const small = matchMedia("(max-width: 60rem)");
 let shown = "", raf = 0;
 
-// The flock circles the gap between the headline and the sketch, and the sky above the sketch.
+// On narrow screens the flock starts beside the headline and flies down to the sun with the visitor.
+const stage = $("[data-stage]"), title = $("[data-hero] h1");
+const sunUp = () => stage.getBoundingClientRect().top < innerHeight * 0.92;
+// On wide screens it circles the gap between the headline and the sketch, and the sky above the sketch.
 const flockCanvas = $("[data-flock]");
 const flock = new Flock(flockCanvas, {
   count: small.matches ? 34 : 76,
   colors: ["#fff", "oklch(0.87 0.085 8)", "oklch(0.87 0.15 85)", "#fff"],
-  listen: hero, spread: small.matches ? [1.1, 0.3] : [1.5, 0.7],
-  // On phones it stays in the gap above the sketch, around the sun, so it never crosses the text.
-  home: (t, w, h) => small.matches ? [w * (0.5 + 0.24 * Math.sin(t * 0.4)), $("[data-stage]").offsetTop - 62 + 10 * Math.sin(t * 0.7)] : [w * (0.6 + 0.2 * Math.sin(t * 0.33)), h * (0.17 + 0.05 * Math.sin(t * 0.8))],
+  listen: hero, spread: small.matches ? [0.75, 0.3] : [1.5, 0.7],
+  home: (t, w, h) => small.matches
+    ? sunUp() ? [w * (0.5 + 0.22 * Math.sin(t * 0.4)), stage.offsetTop - 62 + 10 * Math.sin(t * 0.7)]
+      : [w * (0.8 + 0.05 * Math.sin(t * 0.5)), title.offsetTop + title.offsetHeight * 0.82 + 8 * Math.sin(t * 0.9)]
+    : [w * (0.6 + 0.2 * Math.sin(t * 0.33)), h * (0.17 + 0.05 * Math.sin(t * 0.8))],
 });
 
 function setReveal(v) { hero.style.setProperty("--reveal", v / 100); reveal.value = v; }
@@ -30,8 +35,15 @@ function setReveal(v) { hero.style.setProperty("--reveal", v / 100); reveal.valu
 /** The flock lands on the lines of the wireframe, then the sun comes up and the screen is finished. */
 function playReveal() {
   cancelAnimationFrame(raf);
-  if (calm.matches || document.hidden) return setReveal(100);
+  if (calm.matches) return setReveal(100);
   setReveal(0);
+  // Wait in the night until the sketch can be seen, so nobody misses the sunrise.
+  const mine = ++showing;
+  whenSeen(mock, () => mine === showing && sunrise(), small.matches ? 0.35 : 0.25);
+}
+let showing = 0;
+
+function sunrise() {
   const boxes = [mock, ...mock.querySelectorAll(".wire :is(.cta, .chip, .slot, .art, .msg, .go, .side, .m-map, .bar i)")].map((n) => n.getBoundingClientRect()).filter((r) => r.width > 24);
   flockCanvas.classList.add("front");
   flock.gather(outline(boxes, flockCanvas.getBoundingClientRect(), small.matches ? 26 : 34));
@@ -45,7 +57,7 @@ function playReveal() {
   };
   raf = requestAnimationFrame(tick);
 }
-const stopReveal = () => { cancelAnimationFrame(raf); if (flock.gathered) flock.release(300); flockCanvas.classList.remove("front"); };
+const stopReveal = () => { showing++; cancelAnimationFrame(raf); if (flock.gathered) flock.release(300); flockCanvas.classList.remove("front"); };
 
 function sketch(pattern, brand, isExample) {
   const key = pattern.id + brand;
@@ -83,7 +95,7 @@ function tap(node) {
 }
 
 hero.addEventListener("pointermove", (e) => {
-  if (e.pointerType === "touch" || calm.matches || small.matches) return;
+  if (calm.matches) return;
   mock.style.setProperty("--ry", (e.clientX / innerWidth - 0.5) * 7 + "deg");
   mock.style.setProperty("--rx", (0.5 - e.clientY / innerHeight) * 5 + "deg");
 });
@@ -91,6 +103,14 @@ hero.addEventListener("pointerleave", () => { mock.style.setProperty("--ry", "0d
 
 const top = $("[data-top]");
 const onScroll = () => top.classList.toggle("stuck", scrollY > 24);
+const guide = $("[data-guide]");
+let guideStill;
+const follow = () => {
+  const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  guide.style.transform = `translateX(${p * (innerWidth - 40)}px)`;
+  guide.classList.add("flap"); clearTimeout(guideStill); guideStill = setTimeout(() => guide.classList.remove("flap"), 160);
+};
+if (!calm.matches) addEventListener("scroll", follow, { passive: true });
 for (const ev of ["scroll", "load", "pageshow"]) addEventListener(ev, onScroll, { passive: true });
 onScroll();
 
@@ -271,6 +291,9 @@ async function fold() {
 }
 
 let flowRun = 0;
+// The first invoice sends itself, so visitors see what the button does.
+if (!calm.matches) whenSeen(routeBox, () => { if (!flowRun) { auto = true; flowForm.requestSubmit(); } }, 0.5);
+let auto = false;
 flowForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const run = ++flowRun, value = Number(amount.value), items = [...stepsBox.children], say = (i, t) => (items[i].lastChild.textContent = t);
@@ -278,7 +301,8 @@ flowForm.addEventListener("submit", async (e) => {
   line.segs.forEach((s) => s.setAttribute("class", ""));
   result.textContent = "In the air…";
   // On phones the route is below the form, so follow the plane.
-  if (small.matches) scrollTo(routeBox);
+  if (small.matches && !auto) scrollTo(routeBox);
+  auto = false;
   await fold();
   for (let i = 0; i < items.length; i++) {
     if (run !== flowRun) return;
@@ -372,13 +396,17 @@ chips($("[data-ask-chips]"), ["Are you AWS certified?", "How much does an app co
 
 /* ---------- First view ---------- */
 sketch(PATTERNS[0], "Your clinic", true);
-document.querySelectorAll("[data-wind]").forEach((n) => wind(n, n.closest("footer") ? { reach: innerWidth * 0.15 } : { reach: Math.min(170, innerWidth * 0.2) }));
-perch(); faqBird(); wings(); stepsRoute();
-pass((name) => {
+// Each piece starts on its own, so a problem in one can never switch off the others.
+const start = (f) => { try { f(); } catch (e) { console.error(e); } };
+document.querySelectorAll("[data-wind]").forEach((n) => start(() => wind(n, n.closest("footer") ? { reach: innerWidth * 0.15 } : { reach: Math.min(170, innerWidth * 0.2) })));
+[perch, faqBird, wings, stepsRoute, takeOff].forEach(start);
+document.querySelectorAll("main h2:not([data-plan-title])").forEach((n) => start(() => hop(n)));
+start(() => motionSwitch($("[data-motion]")));
+start(() => pass((name) => {
   lead.elements.name.value = name;
   scrollTo(plan ? lead : $("#contact"));
   lead.elements.reach.focus({ preventScroll: true });
-});
+}));
 
 /* ---------- The flock says hello ---------- */
 const helloCanvas = $("[data-hello]");

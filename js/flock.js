@@ -1,6 +1,6 @@
 // A flock of small V-shaped birds on a canvas. They follow the pointer, scatter on a tap,
 // and can gather on a list of points: the outline of a sketch, or a word.
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
+import { calm } from "./motion.js?v=3";
 const rand = (a, b) => a + Math.random() * (b - a);
 
 export class Flock {
@@ -17,9 +17,13 @@ export class Flock {
     this.birds.forEach((b) => { b.x = rand(0, this.w); b.y = rand(this.h * 0.55, this.h * 1.1); });
     new IntersectionObserver(([e]) => { this.on = e.isIntersecting; if (this.on) this.start(); }).observe(canvas);
     const at = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, at: performance.now() }; };
-    listen.addEventListener("pointermove", (e) => { if (e.pointerType !== "touch") this.pointer = at(e); });
-    listen.addEventListener("pointerleave", () => (this.pointer = null));
-    listen.addEventListener("pointerdown", (e) => { const p = at(e); this.scatter(p.x, p.y); });
+    // A finger leads the flock too. After it lifts, the birds stay with that spot for a moment.
+    listen.addEventListener("pointermove", (e) => (this.pointer = at(e)));
+    listen.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") this.pointer = null; });
+    // Scrolling makes wind: the flock is pushed the other way.
+    let sy = scrollY;
+    addEventListener("scroll", () => { const d = Math.max(-60, Math.min(60, scrollY - sy)); sy = scrollY; if (this.on && !this.gathered) this.birds.forEach((b) => (b.vy += d * rand(0.6, 2.2))); }, { passive: true });
+    listen.addEventListener("pointerdown", (e) => { const p = at(e); this.pointer = p; this.scatter(p.x, p.y); });
   }
   resize() {
     const r = this.canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);

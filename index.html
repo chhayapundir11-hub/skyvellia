@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap">
-<link rel="stylesheet" href="styles.css?v=2">
-<script type="module" src="js/main.js?v=2"></script>
+<link rel="stylesheet" href="styles.css?v=3">
+<script type="module" src="js/main.js?v=3"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -36,6 +36,7 @@
     <a href="#questions">Questions</a>
   </nav>
   <a class="btn btn-pink top-cta" href="#contact" data-to-form>Contact us</a>
+  <svg class="guide" data-guide viewBox="-14 -14 28 28" aria-hidden="true"><path d="M-10-6C-4-9 0-3 0 3 0-3 4-9 10-6"/></svg>
 </header>
 
 <main id="main">
@@ -69,6 +70,7 @@
       <input type="range" min="0" max="100" value="100" aria-label="Slide between the wireframe and the finished screen" data-reveal>
       <span>Finished</span>
     </div>
+    <p class="hint">Tap the sky. Drag the sun line. Pick a time.</p>
     <figcaption data-caption>Example sketch: a clinic booking app. Names and numbers are sample content.</figcaption>
   </figure>
 </section>
@@ -309,6 +311,7 @@
   <p class="footer-word" data-wind>Skyvellia</p>
   <p>UI/UX, apps, AI, automation and cloud.</p>
   <p>Sketches and demos on this page use made-up sample data. AWS, Azure and Microsoft Power Platform are trademarks of their owners.</p>
+  <button class="motion" type="button" data-motion hidden></button>
 </footer>
 
 <noscript><p class="noscript">The planner and demos need JavaScript. Please turn it on to try them.</p></noscript>
