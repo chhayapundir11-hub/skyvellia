@@ -4,5 +4,5 @@ const CONTACT = {
   // Country code + number, digits only. Example: "919812345678"
   whatsapp: "",
   // Example: "hello@example.com"
-  email: "",
+  email: "chhayapundir11@gmail.com",
 };

@@ -200,7 +200,11 @@ part(() => {
 /* ---------- Enquiry form ---------- */
 const phoneNo = CONTACT.whatsapp.replace(/\D/g, ""), isOpen = Boolean(phoneNo || CONTACT.email);
 if (!isOpen) { send.disabled = true; send.textContent = "Enquiries open soon"; leadStatus.textContent = "We are not taking enquiries yet. You can copy your outline and keep it."; }
-else send.textContent = phoneNo ? "Send on WhatsApp" : "Send by email";
+else {
+  send.textContent = phoneNo ? "Send on WhatsApp" : "Send by email";
+  // Some computers have no email app set up, so the address is always shown too.
+  if (CONTACT.email) { const p = make("p", "lead-direct", "Or write to us at "), a = make("a", "", CONTACT.email); a.href = "mailto:" + CONTACT.email; p.append(a); lead.append(p); }
+}
 
 const planText = () => plan && [plan.title + ", first outline", "Idea: " + plan.text, "", "First release:", ...plan.first.map((x) => "- " + x), "", "Later:", ...plan.later.map((x) => "- " + x), "", "Skills: " + plan.build.join(", ")].join("\n");
 function check(input, bad, message) { $("#" + input.getAttribute("aria-describedby")).textContent = bad ? message : ""; input.setAttribute("aria-invalid", bad); return !bad; }

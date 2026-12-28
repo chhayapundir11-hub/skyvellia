@@ -311,6 +311,7 @@ input[type="range"]::-moz-range-thumb { width: 1.4rem; height: 1.4rem; border-ra
 .err:not(:empty) { margin-top: 0.35rem; }
 .lead .btn { width: 100%; margin-top: 1.2rem; }
 .lead-status:not(:empty) { margin-top: 0.8rem; }
+.lead-direct { margin-top: 0.8rem; overflow-wrap: anywhere; } .lead-direct a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--blue); font-weight: 600; }
 
 
 /* Demos */
