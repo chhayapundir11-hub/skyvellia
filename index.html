@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyvellia: UI/UX, apps, AI and automation</title>
+<meta name="description" content="Type your idea and see a first screen and a build plan in seconds. Skyvellia designs and builds websites, apps, AI assistants and Microsoft Power Platform automations.">
+<meta name="theme-color" content="#1746b8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Describe it. See the first version.">
+<meta property="og:description" content="Type your idea and get a first screen and a build plan in seconds. UI/UX, apps, AI and automation by Skyvellia.">
+<meta property="og:url" content="https://chhayapundir11-hub.github.io/skyvellia/">
+<meta property="og:image" content="https://chhayapundir11-hub.github.io/skyvellia/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://chhayapundir11-hub.github.io/skyvellia/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Skyvellia, home"><svg class="bird" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M10 24c10-3 18 4 22 19 4-15 12-22 22-19"/></svg>Skyvellia</a>
+  <nav aria-label="Main">
+    <a href="#try">Try our work</a>
+    <a href="#services">Services</a>
+    <a href="#steps">How it works</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="btn btn-pink top-cta" href="#contact" data-to-form>Contact us</a>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1>Describe it. <br>See the first version.</h1>
+    <p class="lede">We design and build websites, apps, AI assistants and automations. Tell us yours in a sentence and get a first screen and a build plan in seconds.</p>
+    <form class="planner" data-planner>
+      <label for="idea">What do you want built or fixed?</label>
+      <textarea id="idea" name="idea" rows="2" maxlength="400" placeholder="A booking app for my dental clinic" required></textarea>
+      <div class="planner-row">
+        <button class="btn btn-pink" type="submit">Make my plan</button>
+        <span class="fine">Free. No sign-up.</span>
+      </div>
+      <p class="status" role="status" data-planner-status></p>
+    </form>
+    <div class="chips" data-chips aria-label="Example ideas"></div>
+  </div>
+  <figure class="stage" data-stage>
+    <div class="mock" data-mock aria-hidden="true"></div>
+    <div class="stage-bar">
+      <span>Wireframe</span>
+      <input type="range" min="0" max="100" value="100" aria-label="Slide between the wireframe and the finished screen" data-reveal>
+      <span>Finished</span>
+    </div>
+    <figcaption data-caption>Example sketch: a clinic booking app. Names and numbers are sample content.</figcaption>
+  </figure>
+</section>
+
+<section class="plan" id="plan" hidden aria-labelledby="plan-title" tabindex="-1">
+  <div class="plan-sheet">
+    <h2 id="plan-title" data-plan-title></h2>
+    <p class="plan-idea" data-plan-idea></p>
+    <p class="plan-by" data-plan-by></p>
+    <div class="plan-switch">
+      <label for="closest">Not quite right? Pick the closest:</label>
+      <select id="closest" data-closest></select>
+    </div>
+    <div class="plan-first">
+      <h3>First release</h3>
+      <ul data-plan-first></ul>
+    </div>
+    <div class="plan-side">
+      <div><h3>Later, once people use it</h3><ul data-plan-later></ul></div>
+      <div><h3>Skills we would put on it</h3><ul class="tags" data-plan-build></ul></div>
+      <div><h3>What we would ask you on the call</h3><ul data-plan-ask></ul></div>
+    </div>
+    <button class="link" type="button" data-copy>Copy this plan</button>
+  </div>
+  <div class="plan-form" data-form-slot="plan"></div>
+</section>
+
+<section class="first" id="why">
+  <span class="first-one" aria-hidden="true">1</span>
+  <div class="first-copy">
+    <h2>No client logos yet. You could be our first.</h2>
+    <p>Skyvellia is a new studio. The skills behind it are not new. Here is how you can check us before you trust us.</p>
+    <dl>
+      <div><dt>Use our work today</dt><dd>The planner above and the two demos below were designed and built by us. Try to break them.</dd></div>
+      <div><dt>See the plan before you pay</dt><dd>The plan is free, and so is a 30‑minute call to go through it with the people who would build it.</dd></div>
+      <div><dt>Start with one small piece</dt><dd>You get the scope, dates and price in writing first. If the first piece is not useful, you stop there.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="demo flow" id="try" aria-labelledby="flow-title">
+  <div class="demo-copy">
+    <h2 id="flow-title">Send an invoice. Watch it approve itself.</h2>
+    <p>Change the amount and press the button. Small bills go straight through, large ones stop and ask a person. We build flows like this with Microsoft Power Automate.</p>
+    <form data-flow-form>
+      <label for="amount">Invoice amount <output for="amount" data-amount>₹32,000</output></label>
+      <input type="range" id="amount" min="5000" max="200000" step="1000" value="32000">
+      <p class="fine">Rule: ₹50,000 or less needs no manager.</p>
+      <button class="btn btn-blue" type="submit">Send invoice</button>
+    </form>
+  </div>
+  <div class="flow-board">
+    <ol data-flow-steps></ol>
+    <p class="flow-result" role="status" data-flow-result>Demo with a made-up supplier. Nothing real is sent.</p>
+  </div>
+</section>
+
+<section class="demo ask" aria-labelledby="ask-title">
+  <div class="demo-copy">
+    <h2 id="ask-title">Ask this page a question. It shows its source.</h2>
+    <p>A small AI model in your browser finds the passage that answers you, and says so when there is none. That is the search half of a RAG assistant. In your project we connect your own documents and a language model that writes the reply.</p>
+  </div>
+  <div class="ask-box">
+    <form data-ask-form>
+      <label for="question">Your question</label>
+      <div class="ask-row">
+        <input id="question" name="question" maxlength="160" autocomplete="off" placeholder="Are you AWS certified?" required>
+        <button class="btn btn-pink" type="submit">Ask</button>
+      </div>
+    </form>
+    <div class="chips" data-ask-chips aria-label="Example questions"></div>
+    <div class="answer" role="status" data-answer></div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2>What our people do</h2>
+  <div class="svc-list" data-services>
+    <details name="svc" open>
+      <summary>UI/UX and web design</summary>
+      <div class="svc-body">
+        <p>Screens people understand the first time. We map the journey, sketch it, and give you a clickable version to try before anyone writes code.</p>
+        <ul class="tags"><li>UI/UX design</li><li>User flows</li><li>Prototypes</li><li>Web design</li></ul>
+        <button class="link" type="button" data-plan-this="Redesign our old website so it brings enquiries">Plan a redesign</button>
+      </div>
+    </details>
+    <details name="svc">
+      <summary>Web, mobile and SaaS apps</summary>
+      <div class="svc-body">
+        <p>From first version to a product that carries real load. Full-stack development with Go services and clean REST APIs behind the screens.</p>
+        <ul class="tags"><li>Full stack</li><li>Go</li><li>REST APIs</li><li>Microservices</li><li>Mobile apps</li><li>SaaS</li></ul>
+        <button class="link" type="button" data-plan-this="A SaaS product with user accounts, subscriptions and a dashboard">Plan a SaaS product</button>
+      </div>
+    </details>
+    <details name="svc">
+      <summary>AI assistants and LLM features</summary>
+      <div class="svc-body">
+        <p>Assistants that answer from your own files and show where the answer came from. We also connect AI to the tools you already use.</p>
+        <ul class="tags"><li>AI and LLMs</li><li>RAG</li><li>MCP</li><li>API integration</li></ul>
+        <button class="link" type="button" data-plan-this="An AI assistant that answers from our company documents">Plan an AI assistant</button>
+      </div>
+    </details>
+    <details name="svc">
+      <summary>Automation on Power Platform</summary>
+      <div class="svc-body">
+        <p>Approvals, reports and copy-paste work that run on their own, even with old desktop software that has no API.</p>
+        <ul class="tags"><li>Power Automate</li><li>Power Automate Desktop (RPA)</li><li>Power Apps</li><li>Power Pages</li></ul>
+        <button class="link" type="button" data-plan-this="Automate the Excel data entry our staff repeat every day">Plan an automation</button>
+      </div>
+    </details>
+    <details name="svc">
+      <summary>Cloud, DevOps and security</summary>
+      <div class="svc-body">
+        <p>An AWS Certified Solutions Architect on the team designs systems that are secure, scale when they need to, and do not waste money.</p>
+        <ul class="tags"><li>AWS Certified Solutions Architect</li><li>Azure</li><li>System design</li><li>DevOps</li><li>Cloud security</li></ul>
+        <button class="link" type="button" data-plan-this="Move our servers to AWS and cut the monthly cloud bill">Plan a cloud move</button>
+      </div>
+    </details>
+    <details name="svc">
+      <summary>Databases and custom software</summary>
+      <div class="svc-body">
+        <p>When no ready-made product fits the way you work. We design the data first, then build the software around it.</p>
+        <ul class="tags"><li>Database development</li><li>Distributed systems</li><li>Custom software</li></ul>
+        <button class="link" type="button" data-plan-this="Inventory software to track stock across our warehouses">Plan custom software</button>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="steps" id="steps">
+  <h2>From idea to launch</h2>
+  <ol>
+    <li><h3>Make a plan here</h3><p>Type the idea, look at the sketch, and send it to us with your number or email.</p></li>
+    <li><h3>Talk for 30 minutes</h3><p>A free call with the people who would do the work. We correct the plan together.</p></li>
+    <li><h3>Get it in writing</h3><p>Scope, dates and price for one small first release. You decide with no pressure.</p></li>
+    <li><h3>Try it, then launch</h3><p>You click through the design before we build, and test the real thing before it goes live.</p></li>
+  </ol>
+</section>
+
+<section class="faq" id="questions">
+  <h2>Questions people ask first</h2>
+  <div class="faq-list">
+    <details><summary>You have no past projects. Why should I trust you?</summary><p>You should not have to trust us on day one. Use the demos on this page, take the free call, and speak directly to the people who would build your project. If you go ahead, start with one small piece.</p></details>
+    <details><summary>What does it cost?</summary><p>It depends on the scope, so we do not print a price we cannot stand behind. After the free call you get a written price for the first release.</p></details>
+    <details><summary>Is the plan on this page final?</summary><p>No. It is a starting point made from one sentence. The call is where we fix what it got wrong and find what it missed.</p></details>
+    <details><summary>Do you see what I type into the planner?</summary><p>No. The planner and the question search run inside your browser. We only see your idea if you choose to send it to us.</p></details>
+    <details><summary>Can you work on software we already have?</summary><p>Yes. We can review it, fix what is slow, redesign screens, add AI or automation, or move it to the cloud.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contact" tabindex="-1">
+  <div class="contact-copy">
+    <h2>Be one of our first.</h2>
+    <p>Tell us what you need, and we will set up the free 30‑minute call.</p>
+    <p><a class="light-link" href="#top" data-to-planner>Make a plan first</a></p>
+  </div>
+  <div data-form-slot="contact">
+    <form class="lead" data-lead novalidate>
+      <h3 data-lead-title>Ask for a free call</h3>
+      <p class="lead-attached" data-lead-attached hidden></p>
+      <div class="field">
+        <label for="lead-name">Your name</label>
+        <input id="lead-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="err-name">
+        <p class="err" id="err-name"></p>
+      </div>
+      <div class="field">
+        <label for="lead-reach">WhatsApp number or email</label>
+        <input id="lead-reach" name="reach" autocomplete="email" maxlength="120" required aria-describedby="err-reach">
+        <p class="err" id="err-reach"></p>
+      </div>
+      <div class="field">
+        <label for="lead-note">Anything else? <span>(optional)</span></label>
+        <textarea id="lead-note" name="note" rows="3" maxlength="600"></textarea>
+      </div>
+      <button class="btn btn-blue" type="submit" data-lead-send>Send</button>
+      <p class="lead-status" role="status" data-lead-status></p>
+    </form>
+    <p class="form-moved" data-form-moved hidden>Your plan and the form are ready further up. <a class="light-link" href="#plan">Go to your plan</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="mark"><svg class="bird" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M10 24c10-3 18 4 22 19 4-15 12-22 22-19"/></svg>Skyvellia</span>
+  <p>UI/UX, apps, AI, automation and cloud.</p>
+  <p>Sketches and demos on this page use made-up sample data. AWS, Azure and Microsoft Power Platform are trademarks of their owners.</p>
+</footer>
+
+<noscript><p class="noscript">The planner and demos need JavaScript. Please turn it on to try them.</p></noscript>
+</body>
+</html>
