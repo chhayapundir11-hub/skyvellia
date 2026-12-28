@@ -48,7 +48,7 @@ function screen(ui, brand, hue, kind) {
 }
 
 /** Replace the mock's content and play the wireframe-to-finished reveal. */
-export function drawMock(root, pattern, brand) {
+function drawMock(root, pattern, brand) {
   root.replaceChildren(
     screen(pattern.ui, brand, pattern.hue, "wire"),
     screen(pattern.ui, brand, pattern.hue, "done"),

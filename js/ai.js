@@ -1,16 +1,15 @@
 // A small language model (potion-base-2M, MIT licence, by Minish) that runs in the browser.
 // It turns a sentence into 64 numbers; sentences with similar meaning get similar numbers.
 // No server, no key, no cost. If it cannot load, the page falls back to keyword matching.
-import { PATTERNS, CUSTOM, PASSAGES } from "./data.js";
 
 const BASE = "https://huggingface.co/minishlab/potion-base-2M/resolve/main/";
 const STOP = new Set("a an the and or of for to in on at my our your we i is are be with that this it from by as so can you do does want need would like how what app make build system".split(" "));
 
 let vocab, table, dim, loading, patternVecs, passageVecs;
 
-export const ready = () => Boolean(patternVecs);
+const ready = () => Boolean(patternVecs);
 
-export function load() {
+function load() {
   loading ??= (async () => {
     const [tok, buf] = await Promise.all([
       fetch(BASE + "tokenizer.json").then(ok).then((r) => r.json()),
@@ -74,7 +73,7 @@ function keywordHits(text, kw) {
 }
 
 /** Match an idea to a project pattern. Uses the model when loaded, keywords otherwise. */
-export function matchIdea(text) {
+function matchIdea(text) {
   const useModel = ready();
   const v = useModel && embed(text);
   const ranked = PATTERNS.map((p, i) => {
@@ -86,7 +85,7 @@ export function matchIdea(text) {
 }
 
 /** Find the passage that best answers a question. */
-export function searchPassages(question) {
+function searchPassages(question) {
   const useModel = ready();
   const v = useModel && embed(question);
   const asked = words(question).filter((w) => w.length > 2 && !STOP.has(w));

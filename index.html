@@ -3,75 +3,258 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skyvellia: UI/UX, apps, AI and automation</title>
-<meta name="description" content="Type your idea and see a first screen and a build plan in seconds. Skyvellia designs and builds websites, apps, AI assistants and Microsoft Power Platform automations.">
-<meta name="theme-color" content="#1746b8">
+<title>Skyvellia | Software, AI and automation for business</title>
+<meta name="description" content="Skyvellia designs and builds websites, apps, AI assistants, Power Platform automation and cloud systems for business. Book a free 30-minute consultation.">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Describe it. See the first version.">
-<meta property="og:description" content="Type your idea and get a first screen and a build plan in seconds. UI/UX, apps, AI and automation by Skyvellia.">
+<meta property="og:title" content="Skyvellia | Software, AI and automation for business">
+<meta property="og:description" content="Design, development, AI, automation and cloud from one team. Book a free 30-minute consultation.">
 <meta property="og:url" content="https://chhayapundir11-hub.github.io/skyvellia/">
-<meta property="og:image" content="https://chhayapundir11-hub.github.io/skyvellia/og.png">
+<meta property="og:image" content="https://chhayapundir11-hub.github.io/skyvellia/og.png?v=5">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chhayapundir11-hub.github.io/skyvellia/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=5" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap">
-<link rel="stylesheet" href="styles.css?v=3">
-<script type="module" src="js/main.js?v=3"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="styles.css?v=5">
+<script defer src="js/config.js?v=5"></script>
+<script defer src="js/data.js?v=5"></script>
+<script defer src="js/ai.js?v=5"></script>
+<script defer src="js/mock.js?v=5"></script>
+<script defer src="js/main.js?v=5"></script>
 </head>
 <body>
+<!-- Icons: Lucide, ISC licence, lucide.dev -->
 <svg width="0" height="0" class="defs" aria-hidden="true">
-  <symbol id="cloud" viewBox="0 0 220 100"><path d="M32 98a28 28 0 0 1-3-56 42 42 0 0 1 78-17 33 33 0 0 1 53 20 27 27 0 0 1 31 53z"/></symbol>
-  <symbol id="edge" viewBox="0 0 1600 150" preserveAspectRatio="xMidYMax slice"><path d="M0 151V100a72 72 0 0 1 130-20 100 100 0 0 1 180 10 62 62 0 0 1 110 15 122 122 0 0 1 220-25 84 84 0 0 1 150 20 106 106 0 0 1 190-5 68 68 0 0 1 120 15 134 134 0 0 1 240-30 78 78 0 0 1 140 20 68 68 0 0 1 120 0v51z"/></symbol>
+  <symbol id="i-pen-tool" viewBox="0 0 24 24"><path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18" /><path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z" /><path d="m3 3 6.586 6.586" /><circle cx="11" cy="11" r="2" /></symbol>
+  <symbol id="i-panels-top-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></symbol>
+  <symbol id="i-bot-message-square" viewBox="0 0 24 24"><path d="M12 6V2H8" /><path d="M15 11v2" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="M20 16a2 2 0 0 1-2 2H8.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 4 20.286V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z" /><path d="M9 11v2" /></symbol>
+  <symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol>
+  <symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /><path d="m16 9-5.5 5.5L8 12" /></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+  <symbol id="i-scan-text" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 8h8" /><path d="M7 12h10" /><path d="M7 16h6" /></symbol>
+  <symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="m16 11 2 2 4-4" /><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></symbol>
+  <symbol id="i-book-check" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /><path d="m9 9.5 2 2 4-4" /></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /><path d="M20.7 3.3 9.34 14.66" /></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+  <symbol id="i-maximize-2" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="m21 3-7 7" /><path d="m3 21 7-7" /><path d="M9 21H3v-6" /></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+  <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+  <symbol id="i-monitor-smartphone" viewBox="0 0 24 24"><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></symbol>
+  <symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="m9 15 2 2 4-4" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></symbol>
+<symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></symbol>
+<symbol id="i-bed-double" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /><path d="M12 4v6" /><path d="M2 18h20" /></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></symbol>
+<symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /><path d="M10 6h4" /><path d="M10 10h4" /><path d="M10 14h4" /><path d="M10 18h4" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+<symbol id="i-file-search" viewBox="0 0 24 24"><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3" /><path d="m9 18-1.5-1.5" /><circle cx="5" cy="14" r="3" /></symbol>
+<symbol id="i-receipt-text" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M14 8H8" /><path d="M16 12H8" /><path d="M13 16H8" /></symbol>
+<symbol id="i-cloud-cog" viewBox="0 0 24 24"><circle cx="12" cy="17" r="3" /><path d="M4.2 15.1A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.2" /><path d="m15.7 18.4-.9-.3" /><path d="m9.2 15.9-.9-.3" /><path d="m10.6 20.7.3-.9" /><path d="m13.1 14.2.3-.9" /><path d="m13.6 20.7-.4-1" /><path d="m10.8 14.3-.4-1" /><path d="m8.3 18.6 1-.4" /><path d="m14.7 15.8 1-.4" /></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top" data-top>
-  <a class="mark" href="#top" aria-label="Skyvellia, home"><svg class="bird" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M10 24c10-3 18 4 22 19 4-15 12-22 22-19"/></svg>Skyvellia</a>
-  <nav aria-label="Main">
-    <a href="#try">Try our work</a>
-    <a href="#services">Services</a>
-    <a href="#steps">How it works</a>
-    <a href="#questions">Questions</a>
-  </nav>
-  <a class="btn btn-pink top-cta" href="#contact" data-to-form>Contact us</a>
-  <svg class="guide" data-guide viewBox="-14 -14 28 28" aria-hidden="true"><path d="M-10-6C-4-9 0-3 0 3 0-3 4-9 10-6"/></svg>
+  <a class="mark" href="#top" aria-label="Skyvellia, home"><svg class="bird" viewBox="0 0 64 48" aria-hidden="true"><path class="w1" d="M2 4l22 7 8 16v19L18 24z"/><path class="w2" d="M62 4l-22 7-8 16v19l14-22z"/></svg>Skyvellia</a>
+  <nav class="nav" aria-label="Main"><div class="drop" data-drop><button type="button" aria-expanded="false" aria-controls="drop-wide">Services<svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="drop-panel wide" id="drop-wide"><a href="#svc-ui"><svg class="i" aria-hidden="true"><use href="#i-pen-tool"/></svg><span>UI/UX and web design</span></a><a href="#svc-apps"><svg class="i" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span>Web, mobile and SaaS apps</span></a><a href="#svc-ai"><svg class="i" aria-hidden="true"><use href="#i-bot-message-square"/></svg><span>AI assistants and LLM features</span></a><a href="#svc-auto"><svg class="i" aria-hidden="true"><use href="#i-workflow"/></svg><span>Automation on Power Platform</span></a><a href="#svc-cloud"><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg><span>Cloud, DevOps and security</span></a><a href="#svc-data"><svg class="i" aria-hidden="true"><use href="#i-database"/></svg><span>Databases and custom software</span></a></div></div><div class="drop" data-drop><button type="button" aria-expanded="false" aria-controls="drop-one">Industries<svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="drop-panel one" id="drop-one"><a href="#ind-health" data-ind="0"><svg class="i" aria-hidden="true"><use href="#i-heart-pulse"/></svg><span>Healthcare</span></a><a href="#ind-retail" data-ind="1"><svg class="i" aria-hidden="true"><use href="#i-shopping-bag"/></svg><span>Retail</span></a><a href="#ind-hotel" data-ind="2"><svg class="i" aria-hidden="true"><use href="#i-bed-double"/></svg><span>Hospitality</span></a><a href="#ind-logistics" data-ind="3"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg><span>Logistics</span></a><a href="#ind-office" data-ind="4"><svg class="i" aria-hidden="true"><use href="#i-building-2"/></svg><span>Finance</span></a></div></div><a href="#work">Work</a><a href="#process">Process</a><a href="#questions">FAQs</a></nav>
+  <a class="btn small top-cta" href="#contact" data-to-form>Contact us</a>
+  <button class="menu-btn" type="button" popovertarget="menu" aria-label="Open menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <nav class="menu" id="menu" popover aria-label="Menu"><a href="#services">Services</a><a href="#industries">Industries</a><a href="#work">Work</a><a href="#process">Process</a><a href="#questions">FAQs</a><a href="#planner">Free project outline</a><a href="#contact" data-to-form>Contact us</a></nav>
 </header>
 
 <main id="main">
 
-<section class="hero" id="top" data-hero>
-  <div class="sky" aria-hidden="true">
-    <i class="stars"></i>
-    <svg class="cloud c1"><use href="#cloud"/></svg><svg class="cloud c2"><use href="#cloud"/></svg><svg class="cloud c3"><use href="#cloud"/></svg>
-    <svg class="edge back"><use href="#edge"/></svg><svg class="edge front"><use href="#edge"/></svg>
-  </div>
-  <canvas class="flock" data-flock aria-hidden="true"></canvas>
+<section class="hero" id="top">
+  <img class="hero-bg" src="https://images.unsplash.com/photo-1660496247667-3fb697c396af?auto=format&amp;fit=crop&amp;w=1400&amp;h=900&amp;q=72" srcset="https://images.unsplash.com/photo-1660496247667-3fb697c396af?auto=format&amp;fit=crop&amp;w=700&amp;h=450&amp;q=72 700w, https://images.unsplash.com/photo-1660496247667-3fb697c396af?auto=format&amp;fit=crop&amp;w=1400&amp;h=900&amp;q=72 1400w, https://images.unsplash.com/photo-1660496247667-3fb697c396af?auto=format&amp;fit=crop&amp;w=2520&amp;h=1620&amp;q=72 2520w" sizes="100vw" width="1400" height="900" alt="" fetchpriority="high">
   <div class="hero-copy">
-    <h1 data-wind>Describe it. <br>See the first <br>version.</h1>
-    <p class="lede">We design and build websites, apps, AI assistants and automations. Tell us yours in a sentence and get a first screen and a build plan in seconds.</p>
+    <h1>We design and build software, AI and automation for business</h1>
+    <p class="lede">Skyvellia is a design and engineering company. One team takes your project from the first screen to a secure, working system.</p>
+    <div class="actions"><a class="btn" href="#contact" data-to-form>Book a free consultation<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="btn ghost" href="#services">Explore services</a></div>
+  </div>
+  <div class="needs" role="group" aria-label="What do you need help with?">
+    <button type="button" data-plan-this="A business website that brings enquiries"><svg class="i" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span>We need a new website or app</span><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button><button type="button" data-plan-this="Automate the Excel data entry our staff repeat every day"><svg class="i" aria-hidden="true"><use href="#i-receipt-text"/></svg><span>Our staff repeat the same manual work</span><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button><button type="button" data-plan-this="An AI assistant that answers from our company documents"><svg class="i" aria-hidden="true"><use href="#i-file-search"/></svg><span>We want AI to answer from our documents</span><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button><button type="button" data-plan-this="Move our servers to AWS and cut the monthly cloud bill"><svg class="i" aria-hidden="true"><use href="#i-cloud-cog"/></svg><span>Our cloud costs too much</span><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+  </div>
+</section>
+
+<section class="tech" aria-label="Technologies we work with">
+  <p>We work with</p>
+  <ul><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="AWS" width="52" height="52" loading="lazy"></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/azure/azure-original.svg" alt="" width="30" height="30" loading="lazy">Microsoft Azure</li><li><svg class="i" aria-hidden="true"><use href="#i-workflow"/></svg>Power Platform</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/go/go-original-wordmark.svg" alt="Go" width="60" height="60" loading="lazy"></li><li><svg class="i" aria-hidden="true"><use href="#i-bot-message-square"/></svg>LLMs, RAG and MCP</li></ul>
+  <p class="cert"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>AWS Certified Solutions Architect</p>
+</section>
+
+<section class="services" id="services">
+  <div class="head"><h2>Services for every stage of your product</h2><p>Hire us for one piece of work, or for the whole product from design to cloud.</p></div>
+  <div class="svc-grid">
+    <article class="svc" id="svc-ui">
+      <img src="https://images.unsplash.com/photo-1576153192396-180ecef2a715?auto=format&amp;fit=crop&amp;w=640&amp;h=560&amp;q=72" srcset="https://images.unsplash.com/photo-1576153192396-180ecef2a715?auto=format&amp;fit=crop&amp;w=320&amp;h=280&amp;q=72 320w, https://images.unsplash.com/photo-1576153192396-180ecef2a715?auto=format&amp;fit=crop&amp;w=640&amp;h=560&amp;q=72 640w, https://images.unsplash.com/photo-1576153192396-180ecef2a715?auto=format&amp;fit=crop&amp;w=1152&amp;h=1008&amp;q=72 1152w" sizes="(max-width: 40rem) 100vw, 33vw" width="640" height="560" alt="" loading="lazy" decoding="async">
+      <svg class="i" aria-hidden="true"><use href="#i-pen-tool"/></svg><h3>UI/UX and web design</h3><p>Screens people understand the first time. You try a clickable version before anyone writes code.</p>
+      <ul><li>UI/UX design</li><li>User flows</li><li>Prototypes</li><li>Web design</li></ul>
+      <button class="more" type="button" data-plan-this="Redesign our old website so it brings enquiries">Plan a redesign<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </article>
+    <article class="svc" id="svc-apps">
+      <img src="https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&amp;fit=crop&amp;w=640&amp;h=560&amp;q=72" srcset="https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&amp;fit=crop&amp;w=320&amp;h=280&amp;q=72 320w, https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&amp;fit=crop&amp;w=640&amp;h=560&amp;q=72 640w, https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&amp;fit=crop&amp;w=1152&amp;h=1008&amp;q=72 1152w" sizes="(max-width: 40rem) 100vw, 33vw" width="640" height="560" alt="" loading="lazy" decoding="async">
+      <svg class="i" aria-hidden="true"><use href="#i-panels-top-left"/></svg><h3>Web, mobile and SaaS apps</h3><p>Full-stack products, from the first version to one that carries real load.</p>
+      <ul><li>Web and mobile apps</li><li>SaaS products</li><li>Go services and microservices</li><li>REST APIs</li></ul>
+      <button class="more" type="button" data-plan-this="A SaaS product with user accounts, subscriptions and a dashboard">Plan an app<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </article>
+    <article class="svc" id="svc-ai">
+      <img src="https://images.unsplash.com/photo-1758876203342-fc14c0bba67c?auto=format&amp;fit=crop&amp;w=640&amp;h=560&amp;q=72" srcset="https://images.unsplash.com/photo-1758876203342-fc14c0bba67c?auto=format&amp;fit=crop&amp;w=320&amp;h=280&amp;q=72 320w, https://images.unsplash.com/photo-1758876203342-fc14c0bba67c?auto=format&amp;fit=crop&amp;w=640&amp;h=560&amp;q=72 640w, https://images.unsplash.com/photo-1758876203342-fc14c0bba67c?auto=format&amp;fit=crop&amp;w=1152&amp;h=1008&amp;q=72 1152w" sizes="(max-width: 40rem) 100vw, 33vw" width="640" height="560" alt="" loading="lazy" decoding="async">
+      <svg class="i" aria-hidden="true"><use href="#i-bot-message-square"/></svg><h3>AI assistants and LLM features</h3><p>Assistants that answer from your own files and show where the answer came from.</p>
+      <ul><li>LLM features in your product</li><li>Document search with RAG</li><li>Tool connections through MCP</li><li>API integration</li></ul>
+      <button class="more" type="button" data-plan-this="An AI assistant that answers from our company documents">Plan an AI assistant<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </article>
+    <article class="svc" id="svc-auto">
+      <img src="https://images.unsplash.com/photo-1758611972678-bc3b29b4718f?auto=format&amp;fit=crop&amp;w=640&amp;h=560&amp;q=72" srcset="https://images.unsplash.com/photo-1758611972678-bc3b29b4718f?auto=format&amp;fit=crop&amp;w=320&amp;h=280&amp;q=72 320w, https://images.unsplash.com/photo-1758611972678-bc3b29b4718f?auto=format&amp;fit=crop&amp;w=640&amp;h=560&amp;q=72 640w, https://images.unsplash.com/photo-1758611972678-bc3b29b4718f?auto=format&amp;fit=crop&amp;w=1152&amp;h=1008&amp;q=72 1152w" sizes="(max-width: 40rem) 100vw, 33vw" width="640" height="560" alt="" loading="lazy" decoding="async">
+      <svg class="i" aria-hidden="true"><use href="#i-workflow"/></svg><h3>Automation on Power Platform</h3><p>Approvals, reports and data entry that run on their own, even with old desktop software.</p>
+      <ul><li>Power Automate</li><li>Power Automate Desktop (RPA)</li><li>Power Apps</li><li>Power Pages</li></ul>
+      <button class="more" type="button" data-plan-this="Automate the Excel data entry our staff repeat every day">Plan an automation<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </article>
+    <article class="svc" id="svc-cloud">
+      <img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=640&amp;h=560&amp;q=72" srcset="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=320&amp;h=280&amp;q=72 320w, https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=640&amp;h=560&amp;q=72 640w, https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&amp;fit=crop&amp;w=1152&amp;h=1008&amp;q=72 1152w" sizes="(max-width: 40rem) 100vw, 33vw" width="640" height="560" alt="" loading="lazy" decoding="async">
+      <svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg><h3>Cloud, DevOps and security</h3><p>Systems that are secure and grow when they need to, planned by an AWS Certified Solutions Architect.</p>
+      <ul><li>AWS and Azure</li><li>System design</li><li>DevOps and automatic releases</li><li>Cloud security</li></ul>
+      <button class="more" type="button" data-plan-this="Move our servers to AWS and cut the monthly cloud bill">Plan a cloud move<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </article>
+    <article class="svc" id="svc-data">
+      <img src="https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?auto=format&amp;fit=crop&amp;w=640&amp;h=560&amp;q=72" srcset="https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?auto=format&amp;fit=crop&amp;w=320&amp;h=280&amp;q=72 320w, https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?auto=format&amp;fit=crop&amp;w=640&amp;h=560&amp;q=72 640w, https://images.unsplash.com/photo-1664382953403-fc1ac77073a0?auto=format&amp;fit=crop&amp;w=1152&amp;h=1008&amp;q=72 1152w" sizes="(max-width: 40rem) 100vw, 33vw" width="640" height="560" alt="" loading="lazy" decoding="async">
+      <svg class="i" aria-hidden="true"><use href="#i-database"/></svg><h3>Databases and custom software</h3><p>For when no ready-made product fits. We design the data first, then the software around it.</p>
+      <ul><li>Database development</li><li>Distributed systems</li><li>Custom business software</li><li>Improving existing software</li></ul>
+      <button class="more" type="button" data-plan-this="Inventory software to track stock across our warehouses">Plan custom software<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </article>
+  </div>
+</section>
+
+<section class="industries" id="industries">
+  <div class="head"><h2>Built around how your industry works</h2><p>Examples of what we can design and build. Choose your field to see where to start.</p></div>
+  <div class="ind-row" data-industries>
+    <article class="ind on" id="ind-health">
+      <img src="https://images.unsplash.com/photo-1666886573531-48d2e3c2b684?auto=format&amp;fit=crop&amp;w=900&amp;h=760&amp;q=72" srcset="https://images.unsplash.com/photo-1666886573531-48d2e3c2b684?auto=format&amp;fit=crop&amp;w=450&amp;h=380&amp;q=72 450w, https://images.unsplash.com/photo-1666886573531-48d2e3c2b684?auto=format&amp;fit=crop&amp;w=900&amp;h=760&amp;q=72 900w, https://images.unsplash.com/photo-1666886573531-48d2e3c2b684?auto=format&amp;fit=crop&amp;w=1620&amp;h=1368&amp;q=72 1620w" sizes="(max-width: 60rem) 100vw, 50vw" width="900" height="760" alt="A clinician holding a tablet beside a colleague" loading="lazy" decoding="async">
+      <h3><button type="button" aria-expanded="true" aria-controls="ind-body-health"><svg class="i" aria-hidden="true"><use href="#i-heart-pulse"/></svg><span>Healthcare</span></button></h3>
+      <div class="ind-body" id="ind-body-health"><p>Appointment booking, medicine reminders and patient records that staff can use without training.</p><button class="btn white small" type="button" data-plan-this="A booking app for my dental clinic">See a sample outline<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
+    </article>
+    <article class="ind" id="ind-retail">
+      <img src="https://images.unsplash.com/photo-1771033834141-023d630b3965?auto=format&amp;fit=crop&amp;w=900&amp;h=760&amp;q=72" srcset="https://images.unsplash.com/photo-1771033834141-023d630b3965?auto=format&amp;fit=crop&amp;w=450&amp;h=380&amp;q=72 450w, https://images.unsplash.com/photo-1771033834141-023d630b3965?auto=format&amp;fit=crop&amp;w=900&amp;h=760&amp;q=72 900w, https://images.unsplash.com/photo-1771033834141-023d630b3965?auto=format&amp;fit=crop&amp;w=1620&amp;h=1368&amp;q=72 1620w" sizes="(max-width: 60rem) 100vw, 50vw" width="900" height="760" alt="A bright shop floor with products on display tables" loading="lazy" decoding="async">
+      <h3><button type="button" aria-expanded="false" aria-controls="ind-body-retail"><svg class="i" aria-hidden="true"><use href="#i-shopping-bag"/></svg><span>Retail</span></button></h3>
+      <div class="ind-body" id="ind-body-retail"><p>Online stores with UPI and card checkout, stock control and order updates.</p><button class="btn white small" type="button" data-plan-this="Online store for my shop with payments and stock">See a sample outline<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
+    </article>
+    <article class="ind" id="ind-hotel">
+      <img src="https://images.unsplash.com/photo-1621293954908-907159247fc8?auto=format&amp;fit=crop&amp;w=900&amp;h=760&amp;q=72" srcset="https://images.unsplash.com/photo-1621293954908-907159247fc8?auto=format&amp;fit=crop&amp;w=450&amp;h=380&amp;q=72 450w, https://images.unsplash.com/photo-1621293954908-907159247fc8?auto=format&amp;fit=crop&amp;w=900&amp;h=760&amp;q=72 900w, https://images.unsplash.com/photo-1621293954908-907159247fc8?auto=format&amp;fit=crop&amp;w=1620&amp;h=1368&amp;q=72 1620w" sizes="(max-width: 60rem) 100vw, 50vw" width="900" height="760" alt="A hotel lobby with wood walls and lounge chairs" loading="lazy" decoding="async">
+      <h3><button type="button" aria-expanded="false" aria-controls="ind-body-hotel"><svg class="i" aria-hidden="true"><use href="#i-bed-double"/></svg><span>Hospitality</span></button></h3>
+      <div class="ind-body" id="ind-body-hotel"><p>Direct room bookings, table ordering and menus you can edit yourself.</p><button class="btn white small" type="button" data-plan-this="Restaurant table ordering with a QR code">See a sample outline<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
+    </article>
+    <article class="ind" id="ind-logistics">
+      <img src="https://images.unsplash.com/photo-1684695749267-233af13276d0?auto=format&amp;fit=crop&amp;w=900&amp;h=760&amp;q=72" srcset="https://images.unsplash.com/photo-1684695749267-233af13276d0?auto=format&amp;fit=crop&amp;w=450&amp;h=380&amp;q=72 450w, https://images.unsplash.com/photo-1684695749267-233af13276d0?auto=format&amp;fit=crop&amp;w=900&amp;h=760&amp;q=72 900w, https://images.unsplash.com/photo-1684695749267-233af13276d0?auto=format&amp;fit=crop&amp;w=1620&amp;h=1368&amp;q=72 1620w" sizes="(max-width: 60rem) 100vw, 50vw" width="900" height="760" alt="A large warehouse with tall shelves of boxes" loading="lazy" decoding="async">
+      <h3><button type="button" aria-expanded="false" aria-controls="ind-body-logistics"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg><span>Logistics</span></button></h3>
+      <div class="ind-body" id="ind-body-logistics"><p>Delivery tracking, stock across locations and alerts before something runs out.</p><button class="btn white small" type="button" data-plan-this="Track deliveries and drivers for our warehouse">See a sample outline<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
+    </article>
+    <article class="ind" id="ind-office">
+      <img src="https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&amp;fit=crop&amp;w=900&amp;h=760&amp;q=72" srcset="https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&amp;fit=crop&amp;w=450&amp;h=380&amp;q=72 450w, https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&amp;fit=crop&amp;w=900&amp;h=760&amp;q=72 900w, https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&amp;fit=crop&amp;w=1620&amp;h=1368&amp;q=72 1620w" sizes="(max-width: 60rem) 100vw, 50vw" width="900" height="760" alt="People working at desks in an open office" loading="lazy" decoding="async">
+      <h3><button type="button" aria-expanded="false" aria-controls="ind-body-office"><svg class="i" aria-hidden="true"><use href="#i-building-2"/></svg><span>Finance</span></button></h3>
+      <div class="ind-body" id="ind-body-office"><p>Invoice approvals, reports and data entry that move without long email chains.</p><button class="btn white small" type="button" data-plan-this="Approve invoices without long email chains">See a sample outline<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
+    </article>
+  </div>
+</section>
+
+<section class="works" id="work">
+  <div class="head"><h2>Selected design work</h2><p>Concept projects by our design team, made to show how we work. They were not commissioned by clients.</p></div>
+  <article class="lead-work" data-hover>
+    <div class="lead-copy">
+      <h3>Khuraak</h3>
+      <p>A medicine app and website for people who take tablets every day. One large button records a dose, and the refill is ordered before the strip runs out.</p>
+      <ul class="tags"><li>Mobile app</li><li>Website</li><li>Design guide</li><li>English and Hindi</li></ul>
+      <button class="btn white" type="button" data-open="khuraak">View full design<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </div>
+    <div class="phones" aria-hidden="true"><div class="phone"><img src="img/app-scan.jpg" alt="" loading="lazy"></div><div class="phone"><img src="img/app-remind.jpg" alt="" loading="lazy"></div><div class="phone"><img src="img/app-today.jpg" alt="" loading="lazy"></div></div>
+  </article>
+  <div class="work-grid">
+    <article class="work wide" data-hover>
+      <button class="work-shot" type="button" data-open="hotel" aria-label="View the full Riverside Hotel design"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div><div class="frame-view"><img src="img/hotel.jpg" alt="" width="1100" height="2800" loading="lazy" decoding="async"></div></div><span class="view"><svg class="i" aria-hidden="true"><use href="#i-maximize-2"/></svg>View full design</span></button>
+      <h3>Riverside Hotel</h3><p>Guests check dates under the main photo, then compare rooms by bed, size, view and price.</p>
+    </article>
+    <article class="work " data-hover>
+      <button class="work-shot" type="button" data-open="watch" aria-label="View the full Watch Store design"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div><div class="frame-view"><img src="img/watch.jpg" alt="" width="1100" height="2800" loading="lazy" decoding="async"></div></div><span class="view"><svg class="i" aria-hidden="true"><use href="#i-maximize-2"/></svg>View full design</span></button>
+      <h3>Watch Store</h3><p>Shoppers filter by strap colour and see the old and sale price together.</p>
+    </article>
+    <article class="work " data-hover>
+      <button class="work-shot" type="button" data-open="bakery" aria-label="View the full Sweet Treat bakery design"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div><div class="frame-view"><img src="img/bakery.jpg" alt="" width="1100" height="2800" loading="lazy" decoding="async"></div></div><span class="view"><svg class="i" aria-hidden="true"><use href="#i-maximize-2"/></svg>View full design</span></button>
+      <h3>Sweet Treat bakery</h3><p>Each bake has its photo, price and Add button in one place.</p>
+    </article>
+    <article class="work wide" data-hover>
+      <button class="work-shot" type="button" data-open="food" aria-label="View the full Restaurantly design"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div><div class="frame-view"><img src="img/food.jpg" alt="" width="1100" height="2800" loading="lazy" decoding="async"></div></div><span class="view"><svg class="i" aria-hidden="true"><use href="#i-maximize-2"/></svg>View full design</span></button>
+      <h3>Restaurantly</h3><p>Ordering starts with one question: delivery, pick up or eat here?</p>
+    </article>
+  </div>
+</section>
+
+<div class="ai-band">
+<div class="head ai-head"><h2>See our AI and automation working</h2><p>Two live demos with sample data. Try them before you talk to us.</p></div>
+<section class="demo" id="demos" aria-labelledby="ask-title">
+  <div class="demo-copy">
+    <h3 id="ask-title">AI that answers from your own documents</h3>
+    <p>Ask this assistant about us. It searches the text of this site, shows where the answer came from, and says so when it does not know. In your project it would search your own documents.</p>
+    <div class="chips" data-ask-chips role="group" aria-label="Example questions"></div>
+  </div>
+  <div class="panel chat">
+    <div class="panel-top"><svg class="i" aria-hidden="true"><use href="#i-bot-message-square"/></svg><b>Ask Skyvellia</b><span>Live demo</span></div>
+    <div class="log" data-log role="log"><p class="bubble ai">Hello. Ask me about price, timing, cloud, AI or anything else on this page.</p></div>
+    <ul class="sources" data-sources aria-label="Closest pages"></ul>
+    <form data-ask-form><label class="sr" for="question">Your question</label><input id="question" name="question" maxlength="160" autocomplete="off" placeholder="Type a question" required><button class="btn icon-btn" type="submit" aria-label="Ask"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></button></form>
+    <p class="note" data-ask-by>Runs in your browser. Nothing you type is sent to us.</p>
+  </div>
+</section>
+
+<section class="demo flip" aria-labelledby="flow-title">
+  <div class="demo-copy">
+    <h3 id="flow-title">Approvals that run on their own</h3>
+    <p>Pick an amount and run the invoice. Small invoices go straight through, and large ones wait for a manager. We build flows like this with Microsoft Power Automate.</p>
+  </div>
+  <div class="panel flow">
+    <form data-flow-form>
+      <div class="panel-top"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg><b>Invoice 42</b><span>Sample supplier</span></div>
+      <label for="amount">Amount <output for="amount" data-amount>₹32,000</output></label>
+      <input type="range" id="amount" min="5000" max="200000" step="1000" value="32000">
+      <button class="btn" type="submit">Run this invoice</button>
+      <p class="note">Rule: ₹50,000 or less needs no manager.</p>
+    </form>
+    <div class="flow-run"><ol data-flow-steps></ol><p class="flow-result" role="status" data-flow-result>Demo with sample data. Nothing real is sent.</p></div>
+  </div>
+</section>
+
+</div>
+
+
+<section class="planner-band" id="planner">
+  <div class="planner-copy">
+    <h2>Get a project outline in a minute</h2>
+    <p class="lede">Describe what you need in one sentence. You get a sample screen, the features for a first release and the questions we would ask you.</p>
     <form class="planner" data-planner>
       <label for="idea">What do you want built or fixed?</label>
       <textarea id="idea" name="idea" rows="2" maxlength="400" placeholder="A booking app for my dental clinic" required></textarea>
-      <div class="planner-row">
-        <button class="btn btn-pink" type="submit">Make my plan</button>
-        <span class="fine">Free. No sign-up.</span>
-      </div>
+      <div class="planner-row"><button class="btn" type="submit">Create my outline<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button><span>Free, and nothing you type is sent to us.</span></div>
       <p class="status" role="status" data-planner-status></p>
     </form>
-    <div class="chips" data-chips aria-label="Example ideas"></div>
+    <div class="chips" data-chips role="group" aria-label="Example ideas"></div>
   </div>
   <figure class="stage" data-stage>
-    <i class="sun" data-sun aria-hidden="true"></i>
     <div class="mock" data-mock aria-hidden="true"></div>
-    <div class="stage-bar">
-      <span>Wireframe</span>
-      <input type="range" min="0" max="100" value="100" aria-label="Slide between the wireframe and the finished screen" data-reveal>
-      <span>Finished</span>
-    </div>
-    <p class="hint">Tap the sky. Drag the sun line. Pick a time.</p>
-    <figcaption data-caption>Example sketch: a clinic booking app. Names and numbers are sample content.</figcaption>
+    <div class="stage-bar"><span>Wireframe</span><input type="range" min="0" max="100" value="100" aria-label="Slide between the wireframe and the finished screen" data-reveal><span>Finished</span></div>
+    <figcaption data-caption></figcaption>
   </figure>
 </section>
 
@@ -80,209 +263,42 @@
     <h2 id="plan-title" data-plan-title></h2>
     <p class="plan-idea" data-plan-idea></p>
     <p class="plan-by" data-plan-by></p>
-    <div class="plan-switch">
-      <label for="closest">Not quite right? Pick the closest:</label>
-      <select id="closest" data-closest></select>
-    </div>
-    <div class="plan-first">
-      <h3>First release</h3>
-      <ul data-plan-first></ul>
-    </div>
+    <div class="plan-switch"><label for="closest">Not quite right? Pick the closest:</label><select id="closest" data-closest></select></div>
+    <div class="plan-first"><h3>First release</h3><ul data-plan-first></ul></div>
     <div class="plan-side">
       <div><h3>Later, once people use it</h3><ul data-plan-later></ul></div>
-      <div><h3>Skills we would put on it</h3><ul class="tags" data-plan-build></ul></div>
+      <div><h3>Skills on the project</h3><ul class="tags" data-plan-build></ul></div>
       <div><h3>What we would ask you on the call</h3><ul data-plan-ask></ul></div>
     </div>
-    <button class="link" type="button" data-copy>Copy this plan</button>
+    <button class="more" type="button" data-copy><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy this outline</span></button>
   </div>
   <div class="plan-form" data-form-slot="plan"></div>
 </section>
 
-<section class="first" id="why">
-  <svg class="one" viewBox="-10 -40 260 480" data-one aria-hidden="true"><path class="num" d="M0 98 138 0h82v440H112V128L30 184z"/><g class="perched" style="--i:0;--x:149px;--y:-1px"><g><path d="M-10-6C-4-9 0-3 0 3 0-3 4-9 10-6"/></g></g><g class="perched" style="--i:1;--x:178px;--y:-1px"><g><path d="M-10-6C-4-9 0-3 0 3 0-3 4-9 10-6"/></g></g><g class="perched" style="--i:2;--x:207px;--y:-1px"><g><path d="M-10-6C-4-9 0-3 0 3 0-3 4-9 10-6"/></g></g><g class="perched" style="--i:3;--x:98px;--y:31px"><g><path d="M-10-6C-4-9 0-3 0 3 0-3 4-9 10-6"/></g></g><g class="perched" style="--i:4;--x:62px;--y:58px"><g><path d="M-10-6C-4-9 0-3 0 3 0-3 4-9 10-6"/></g></g></svg>
-  <div class="first-copy">
-    <h2>No client logos yet. You could be our first.</h2>
-    <p>Skyvellia is a new studio. The skills behind it are not new. Put your name on the pass, tear it, and tell us where you want to go.</p>
-    <form class="pass" data-pass novalidate>
-      <div class="pass-main">
-        <label for="pass-name">Passenger</label>
-        <input id="pass-name" maxlength="22" autocomplete="name" placeholder="Your name">
-        <dl><div><dt>From</dt><dd>Idea</dd></div><div><dt>To</dt><dd>Launch</dd></div><div><dt>Seat</dt><dd>1</dd></div></dl>
-      </div>
-      <button class="pass-stub" type="submit"><span>Tear here</span><span class="code" data-pass-code aria-hidden="true"></span></button>
-    </form>
-    <p class="pass-note" role="status" data-pass-note></p>
-  </div>
-  <dl class="proof">
-    <div><dt>Use our work today</dt><dd>The planner above and the demos below were designed and built by us. Try to break them.</dd></div>
-    <div><dt>See the plan before you pay</dt><dd>The plan is free, and so is a 30‑minute call to go through it with the people who would build it.</dd></div>
-    <div><dt>Start with one small piece</dt><dd>You get the scope, dates and price in writing first. If the first piece is not useful, you stop there.</dd></div>
-  </dl>
-</section>
-
-<section class="flow" id="try" aria-labelledby="flow-title">
-  <div class="flow-head">
-    <div>
-      <h2 id="flow-title">Send an invoice. Watch it fly.</h2>
-      <p>Pick an amount and send it. Small bills go straight through, large ones land and wait for a person. We build flows like this with Microsoft Power Automate.</p>
-    </div>
-    <form class="paper" data-flow-form>
-      <p class="paper-top"><b>Invoice 42</b><span>Sample supplier</span></p>
-      <label for="amount">Amount <output for="amount" data-amount>₹32,000</output></label>
-      <input type="range" id="amount" min="5000" max="200000" step="1000" value="32000">
-      <p class="fine">Rule: ₹50,000 or less needs no manager.</p>
-      <button class="btn btn-blue" type="submit">Fold and send</button>
-    </form>
-  </div>
-  <div class="route" data-route>
-    <ol data-flow-steps></ol>
-    <i class="plane" data-plane aria-hidden="true"></i>
-  </div>
-  <p class="flow-result" role="status" data-flow-result>Demo with a made-up supplier. Nothing real is sent.</p>
-</section>
-
-<section class="ask" aria-labelledby="ask-title">
-  <svg class="edge" aria-hidden="true"><use href="#edge"/></svg>
-  <div class="ask-side">
-    <h2 id="ask-title">Ask the night sky.</h2>
-    <p>Each star is something this site knows. Ask a question, and a small AI model in your browser joins you to the closest ones. When nothing fits, it says so. In your project, the stars are your own documents.</p>
-    <form data-ask-form>
-      <label for="question">Your question</label>
-      <div class="ask-row">
-        <input id="question" name="question" maxlength="160" autocomplete="off" placeholder="Are you AWS certified?" required>
-        <button class="btn btn-pink" type="submit">Ask</button>
-      </div>
-    </form>
-    <div class="chips" data-ask-chips aria-label="Example questions"></div>
-    <div class="answer" role="status" data-answer></div>
-  </div>
-  <div class="heaven" data-heaven role="group" aria-label="What this site knows"></div>
-</section>
-
-<section class="services" id="services">
-  <h2>Six things we do. <br>Play with each one.</h2>
-  <div class="wings" data-services>
-    <article class="wing w-pink">
-      <h3><button class="wing-tab" type="button" aria-expanded="false" aria-controls="wing-1"><span>UI/UX and web design</span></button></h3>
-      <div class="wing-body" id="wing-1"><div class="wing-in">
-        <div class="wing-copy">
-          <p>Screens people understand the first time. We give you a clickable version to try before anyone writes code.</p>
-          <ul class="tags"><li>UI/UX design</li><li>User flows</li><li>Prototypes</li><li>Web design</li></ul>
-          <button class="btn btn-ink" type="button" data-plan-this="Redesign our old website so it brings enquiries">Plan a redesign</button>
-        </div>
-        <div class="toy"><p class="toy-say">This card looks sad. Fix it.</p>
-          <div class="toy-stage"><div class="card raw" data-card aria-hidden="true"><i></i><b>Weekend pottery class</b><span>Saturday, 10 am. 4 places left.</span><em>Book a place</em></div></div>
-          <div class="toy-row"><label for="t-round">Corners</label><input type="range" id="t-round" min="0" max="34" value="0"></div>
-          <div class="toy-row"><label for="t-air">Space</label><input type="range" id="t-air" min="3" max="20" value="4"></div>
-          <div class="toy-row"><span class="hues"><button type="button" data-hue="262" aria-pressed="false" aria-label="Blue"></button><button type="button" data-hue="28" aria-pressed="false" aria-label="Orange"></button><button type="button" data-hue="155" aria-pressed="false" aria-label="Green"></button><button type="button" data-hue="330" aria-pressed="false" aria-label="Plum"></button></span><button class="toy-btn" type="button" data-fix>Fix it for me</button></div></div>
-      </div></div>
-    </article>
-    <article class="wing w-blue">
-      <h3><button class="wing-tab" type="button" aria-expanded="false" aria-controls="wing-2"><span>Web, mobile and SaaS apps</span></button></h3>
-      <div class="wing-body" id="wing-2"><div class="wing-in">
-        <div class="wing-copy">
-          <p>From first version to a product that carries real load. Full-stack work with Go services and clean REST APIs behind the screens.</p>
-          <ul class="tags"><li>Full stack</li><li>Go</li><li>REST APIs</li><li>Microservices</li><li>Mobile apps</li><li>SaaS</li></ul>
-          <button class="btn btn-ink" type="button" data-plan-this="A SaaS product with user accounts, subscriptions and a dashboard">Plan a SaaS product</button>
-        </div>
-        <div class="toy"><p class="toy-say">Stretch the screen. The app rearranges itself.</p>
-          <div class="toy-stage"><div class="device" data-device aria-hidden="true"><div class="app"><i class="a-nav"></i><i class="a-head"></i><i class="a-box"></i><i class="a-box"></i><i class="a-box"></i><i class="a-box"></i><i class="a-side"></i></div></div></div>
-          <div class="toy-row"><label for="t-wide" data-wide>Phone</label><input type="range" id="t-wide" min="0" max="100" value="12"></div></div>
-      </div></div>
-    </article>
-    <article class="wing w-ink">
-      <h3><button class="wing-tab" type="button" aria-expanded="false" aria-controls="wing-3"><span>AI assistants and LLM features</span></button></h3>
-      <div class="wing-body" id="wing-3"><div class="wing-in">
-        <div class="wing-copy">
-          <p>Assistants that answer from your own files and show where the answer came from. We also connect AI to the tools you already use.</p>
-          <ul class="tags"><li>AI and LLMs</li><li>RAG</li><li>MCP</li><li>API integration</li></ul>
-          <button class="btn btn-ink" type="button" data-plan-this="An AI assistant that answers from our company documents">Plan an AI assistant</button>
-        </div>
-        <div class="toy"><p class="toy-say">Pick a question. See which line answers it. <small>Scripted sample, not live AI.</small></p>
-          <div class="toy-stage doc"><p><mark data-line="a">Staff get 18 days of paid leave a year.</mark> <mark data-line="b">Up to 6 unused days move to the next year.</mark> <mark data-line="c">Leave longer than 3 days needs a week of notice.</mark></p><p class="reply" role="status" data-reply>The answer appears here.</p></div>
-          <div class="toy-row picks"><button type="button" data-about="a" data-reply="You get 18 paid days each year." aria-pressed="false">How many days off?</button><button type="button" data-about="b" data-reply="Yes, up to 6 days carry over." aria-pressed="false">Can I carry them over?</button><button type="button" data-about="c" data-reply="Tell us a week before if it is over 3 days." aria-pressed="false">How much notice?</button></div></div>
-      </div></div>
-    </article>
-    <article class="wing w-sun">
-      <h3><button class="wing-tab" type="button" aria-expanded="false" aria-controls="wing-4"><span>Automation on Power Platform</span></button></h3>
-      <div class="wing-body" id="wing-4"><div class="wing-in">
-        <div class="wing-copy">
-          <p>Approvals, reports and copy-paste work that run on their own, even with old desktop software that has no API.</p>
-          <ul class="tags"><li>Power Automate</li><li>Power Automate Desktop (RPA)</li><li>Power Apps</li><li>Power Pages</li></ul>
-          <button class="btn btn-ink" type="button" data-plan-this="Automate the Excel data entry our staff repeat every day">Plan an automation</button>
-        </div>
-        <div class="toy"><p class="toy-say">One press, and nobody sorts paper again.</p>
-          <div class="toy-stage desk" data-desk aria-hidden="true"></div>
-          <div class="toy-row"><button class="toy-btn" type="button" data-tidy>Tidy the desk</button></div></div>
-      </div></div>
-    </article>
-    <article class="wing w-soft">
-      <h3><button class="wing-tab" type="button" aria-expanded="false" aria-controls="wing-5"><span>Cloud, DevOps and security</span></button></h3>
-      <div class="wing-body" id="wing-5"><div class="wing-in">
-        <div class="wing-copy">
-          <p>An AWS Certified Solutions Architect on the team designs systems that are secure, grow when they need to, and do not waste money.</p>
-          <ul class="tags"><li>AWS Certified Solutions Architect</li><li>Azure</li><li>System design</li><li>DevOps</li><li>Cloud security</li></ul>
-          <button class="btn btn-ink" type="button" data-plan-this="Move our servers to AWS and cut the monthly cloud bill">Plan a cloud move</button>
-        </div>
-        <div class="toy"><p class="toy-say">Send a crowd to the site. <small>Simulation.</small></p>
-          <div class="toy-stage rack" data-rack aria-hidden="true"></div>
-          <p class="toy-note" data-rack-note></p>
-          <div class="toy-row"><label for="t-crowd"><output for="t-crowd" data-crowd>2,400</output> visitors</label><input type="range" id="t-crowd" min="200" max="10000" step="100" value="2400"></div></div>
-      </div></div>
-    </article>
-    <article class="wing w-deep">
-      <h3><button class="wing-tab" type="button" aria-expanded="false" aria-controls="wing-6"><span>Databases and custom software</span></button></h3>
-      <div class="wing-body" id="wing-6"><div class="wing-in">
-        <div class="wing-copy">
-          <p>When no ready-made product fits the way you work. We design the data first, then build the software around it.</p>
-          <ul class="tags"><li>Database development</li><li>Distributed systems</li><li>Custom software</li></ul>
-          <button class="btn btn-ink" type="button" data-plan-this="Inventory software to track stock across our warehouses">Plan custom software</button>
-        </div>
-        <div class="toy"><p class="toy-say">Ask the same stock three questions.</p>
-          <div class="toy-stage field" data-field aria-hidden="true"></div>
-          <p class="toy-note" role="status" data-field-note></p>
-          <div class="toy-row picks"><button type="button" data-query="all" aria-pressed="true">Show everything</button><button type="button" data-query="low" aria-pressed="false">What is running low?</button><button type="button" data-query="where" aria-pressed="false">Where is it?</button></div></div>
-      </div></div>
-    </article>
-  </div>
-</section>
-
-<section class="steps" id="steps">
-  <h2>The flight from idea to launch</h2>
-  <div class="steps-route" data-steps>
-  <ol>
-    <li><i class="dot" aria-hidden="true">1</i><div><h3>Make a plan here</h3><p>Type the idea, look at the sketch, and send it to us with your number or email.</p></div></li>
-    <li><i class="dot" aria-hidden="true">2</i><div><h3>Talk for 30 minutes</h3><p>A free call with the people who would do the work. We correct the plan together.</p></div></li>
-    <li><i class="dot" aria-hidden="true">3</i><div><h3>Get it in writing</h3><p>Scope, dates and price for one small first release. You decide with no pressure.</p></div></li>
-    <li><i class="dot" aria-hidden="true">4</i><div><h3>Try it, then launch</h3><p>You click through the design before we build, and test the real thing before it goes live.</p></div></li>
-  </ol>
-  <svg class="steps-bird" data-steps-bird viewBox="-14 -14 28 28" aria-hidden="true"><path d="M-10-6C-4-9 0-3 0 3 0-3 4-9 10-6"/></svg>
-  </div>
+<section class="process" id="process">
+  <div class="process-photo"><img src="https://images.unsplash.com/photo-1690378820474-b468b8ee64d3?auto=format&amp;fit=crop&amp;w=1000&amp;h=1100&amp;q=72" srcset="https://images.unsplash.com/photo-1690378820474-b468b8ee64d3?auto=format&amp;fit=crop&amp;w=500&amp;h=550&amp;q=72 500w, https://images.unsplash.com/photo-1690378820474-b468b8ee64d3?auto=format&amp;fit=crop&amp;w=1000&amp;h=1100&amp;q=72 1000w, https://images.unsplash.com/photo-1690378820474-b468b8ee64d3?auto=format&amp;fit=crop&amp;w=1800&amp;h=1980&amp;q=72 1800w" sizes="(max-width: 60rem) 100vw, 45vw" width="1000" height="1100" alt="Three people working on laptops together in a bright office" loading="lazy" decoding="async"></div>
+  <div class="process-copy"><h2>A clear process, agreed in writing</h2>
+  <ol><li><span class="step-ic" aria-hidden="true">1</span><div><h3>Tell us what you need</h3><p>Use the project outline tool or write to us. One sentence is enough to start.</p></div></li><li><span class="step-ic" aria-hidden="true">2</span><div><h3>Talk for 30 minutes</h3><p>A free call with the people who would do the work, not a sales team.</p></div></li><li><span class="step-ic" aria-hidden="true">3</span><div><h3>Get it in writing</h3><p>Scope, dates and price for one small first release, before any work starts.</p></div></li><li><span class="step-ic" aria-hidden="true">4</span><div><h3>Review, test, launch</h3><p>You approve the design before we build, and test the real system before it goes live.</p></div></li></ol></div>
 </section>
 
 <section class="faq" id="questions">
-  <h2>Questions people ask first</h2>
-  <div class="faq-list" data-faq>
-    <svg class="faq-bird" data-faq-bird viewBox="-14 -14 28 28" aria-hidden="true"><path d="M-10-6C-4-9 0-3 0 3 0-3 4-9 10-6"/></svg>
-    <details name="faq" open><summary>You have no past projects. Why should I trust you?</summary><p>You should not have to trust us on day one. Use the demos on this page, take the free call, and speak directly to the people who would build your project. If you go ahead, start with one small piece.</p></details>
-    <details name="faq"><summary>What does it cost?</summary><p>It depends on the scope, so we do not print a price we cannot stand behind. After the free call you get a written price for the first release.</p></details>
-    <details name="faq"><summary>Is the plan on this page final?</summary><p>No. It is a starting point made from one sentence. The call is where we fix what it got wrong and find what it missed.</p></details>
-    <details name="faq"><summary>Do you see what I type into the planner?</summary><p>No. The planner and the question search run inside your browser. We only see your idea if you choose to send it to us.</p></details>
-    <details name="faq"><summary>Can you work on software we already have?</summary><p>Yes. We can review it, fix what is slow, redesign screens, add AI or automation, or move it to the cloud.</p></details>
+  <h2>Frequently asked questions</h2>
+  <div class="faq-list">
+    <details name="faq" open><summary><span>You are a new company. How can we judge your work?</span><svg class="i plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Look through our concept designs, use the live demos on this page, and speak directly to the people who would build your project. If you go ahead, you can start with one small piece.</p></details>
+    <details name="faq"><summary><span>What does it cost?</span><svg class="i plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It depends on the scope, so we do not print a price we cannot stand behind. After the free call you get a written price for the first release.</p></details>
+    <details name="faq"><summary><span>Is the project outline final?</span><svg class="i plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. It is a starting point made from one sentence. The call is where we fix what it got wrong and find what it missed.</p></details>
+    <details name="faq"><summary><span>Do you see what I type into the outline tool?</span><svg class="i plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. The outline tool and the question search run inside your browser. We only see your idea if you choose to send it to us.</p></details>
+    <details name="faq"><summary><span>Can you work on software we already have?</span><svg class="i plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. We can review it, fix what is slow, redesign screens, add AI or automation, or move it to the cloud.</p></details>
   </div>
 </section>
 
 <section class="contact" id="contact" tabindex="-1">
-  <i class="sun low" aria-hidden="true"></i>
-  <div class="contact-copy">
-    <canvas class="hello" data-hello aria-hidden="true"></canvas>
-    <h2>Be one of our first.</h2>
-    <p>Tell us what you need, and we will set up the free 30‑minute call.</p>
-    <p><a class="light-link" href="#top" data-to-planner>Make a plan first</a></p>
+  <div class="contact-photo"><img src="https://images.unsplash.com/photo-1758691737124-05c5bffe46f0?auto=format&amp;fit=crop&amp;w=1000&amp;h=1000&amp;q=72" srcset="https://images.unsplash.com/photo-1758691737124-05c5bffe46f0?auto=format&amp;fit=crop&amp;w=500&amp;h=500&amp;q=72 500w, https://images.unsplash.com/photo-1758691737124-05c5bffe46f0?auto=format&amp;fit=crop&amp;w=1000&amp;h=1000&amp;q=72 1000w, https://images.unsplash.com/photo-1758691737124-05c5bffe46f0?auto=format&amp;fit=crop&amp;w=2000&amp;h=2000&amp;q=72 2000w" sizes="(max-width: 60rem) 100vw, 45vw" width="1000" height="1000" alt="A group of people looking at a laptop together" loading="lazy" decoding="async">
+    <div class="contact-copy"><h2>Talk to us about your project</h2><p>A free 30-minute call. You leave with a clear next step, whether or not you hire us.</p></div>
   </div>
-  <div data-form-slot="contact">
+  <div class="contact-form" data-form-slot="contact">
     <form class="lead" data-lead novalidate>
-      <h3 data-lead-title>Ask for a free call</h3>
+      <h3 data-lead-title>Book a free consultation</h3>
       <p class="lead-attached" data-lead-attached hidden></p>
       <div class="field">
         <label for="lead-name">Your name</label>
@@ -298,21 +314,29 @@
         <label for="lead-note">Anything else? <span>(optional)</span></label>
         <textarea id="lead-note" name="note" rows="3" maxlength="600"></textarea>
       </div>
-      <button class="btn btn-blue" type="submit" data-lead-send>Send</button>
+      <button class="btn" type="submit" data-lead-send>Send</button>
       <p class="lead-status" role="status" data-lead-status></p>
     </form>
-    <p class="form-moved" data-form-moved hidden>Your plan and the form are ready further up. <a class="light-link" href="#plan">Go to your plan</a></p>
+    <p class="form-moved" data-form-moved hidden>Your outline and the form are ready further up. <a href="#plan">Go to your outline</a></p>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <p class="footer-word" data-wind>Skyvellia</p>
-  <p>UI/UX, apps, AI, automation and cloud.</p>
-  <p>Sketches and demos on this page use made-up sample data. AWS, Azure and Microsoft Power Platform are trademarks of their owners.</p>
-  <button class="motion" type="button" data-motion hidden></button>
+  <div class="foot-brand"><a class="mark" href="#top"><svg class="bird" viewBox="0 0 64 48" aria-hidden="true"><path class="w1" d="M2 4l22 7 8 16v19L18 24z"/><path class="w2" d="M62 4l-22 7-8 16v19l14-22z"/></svg>Skyvellia</a><p>Design, software, AI, automation and cloud from one team.</p><a class="btn small" href="#contact" data-to-form>Book a free consultation</a></div>
+  <nav aria-label="Services"><h2>Services</h2><a href="#svc-ui">UI/UX and web design</a><a href="#svc-apps">Web, mobile and SaaS apps</a><a href="#svc-ai">AI assistants and LLM features</a><a href="#svc-auto">Automation on Power Platform</a><a href="#svc-cloud">Cloud, DevOps and security</a><a href="#svc-data">Databases and custom software</a></nav>
+  <nav aria-label="Industries"><h2>Industries</h2><a href="#ind-health" data-ind="0">Healthcare</a><a href="#ind-retail" data-ind="1">Retail</a><a href="#ind-hotel" data-ind="2">Hospitality</a><a href="#ind-logistics" data-ind="3">Logistics</a><a href="#ind-office" data-ind="4">Finance</a></nav>
+  <nav aria-label="Company"><h2>Company</h2><a href="#work">Design work</a><a href="#demos">AI demos</a><a href="#planner">Free project outline</a><a href="#process">Process</a><a href="#questions">FAQs</a><a href="#contact">Contact</a></nav>
+  <p class="legal">Demos use sample data. Photos are from Unsplash and do not show our team. AWS, Azure, Go and Microsoft Power Platform are trademarks of their owners.</p>
 </footer>
+
+<dialog class="viewer" data-viewer aria-labelledby="viewer-name">
+  <div class="viewer-top"><div><b id="viewer-name" data-viewer-name></b><span data-viewer-kind></span></div>
+    <div class="seg" role="group" aria-label="Screen size"><button type="button" data-mode="page" aria-pressed="true">Laptop</button><button type="button" data-mode="phone" aria-pressed="false">Phone</button></div>
+    <button class="close" type="button" data-viewer-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="viewer-sheet" data-viewer-sheet tabindex="0"></div>
+</dialog>
 
 <noscript><p class="noscript">The planner and demos need JavaScript. Please turn it on to try them.</p></noscript>
 </body>

@@ -2,7 +2,7 @@
 // say: example sentences the AI model compares with. kw: words for the instant match.
 // ui: what the sketched screen shows. All names and figures in ui are made-up sample content.
 
-export const PATTERNS = [
+const PATTERNS = [
   {
     id: "booking", title: "Booking app", name: "Your clinic", hue: 190,
     say: ["booking app for my dental clinic", "patients should book appointments online", "salon appointment scheduling with reminders", "let customers reserve a time slot", "doctor consultation calendar", "therapy sessions scheduling", "people pick a time to visit us"],
@@ -209,7 +209,7 @@ export const PATTERNS = [
   },
 ];
 
-export const CUSTOM = {
+const CUSTOM = {
   id: "custom", title: "Custom software", name: "Your idea", hue: 262, kw: [], say: [],
   ui: { nav: ["Home", "Work", "People"], cta: "Start", head: "The one thing you came to do", sub: "Everything else stays out of the way",
     main: ["table", { cols: ["Task", "Owner", "Status"], rows: [["First screen", "Design", "Done"], ["Core feature", "Build", "Waiting"], ["Real users", "You", "Waiting"]] }],
@@ -221,7 +221,7 @@ export const CUSTOM = {
 };
 
 // Extra needs spotted in the text, added to the first release.
-export const EXTRAS = [
+const EXTRAS = [
   [/\b(whats ?app)\b/i, "WhatsApp messages"],
   [/\b(pay|payment|payments|upi|razorpay|stripe)\b/i, "Online payments"],
   [/\b(hindi|punjabi|tamil|marathi|language|languages|multilingual)\b/i, "More than one language"],
@@ -232,7 +232,7 @@ export const EXTRAS = [
   [/\b(secure|security|privacy|confidential)\b/i, "Security review before launch"],
 ];
 
-export const EXAMPLES = [
+const EXAMPLES = [
   "A booking app for my dental clinic",
   "Approve invoices without long email chains",
   "A chatbot that answers from our PDFs",
@@ -240,9 +240,9 @@ export const EXAMPLES = [
 ];
 
 // Passages the "ask this site" demo can search. Each one is also true of the studio.
-export const PASSAGES = [
-  ["About us", "Skyvellia is a new studio, so we have no past client projects to show yet. You can try our work on this page instead.", ["do you have a portfolio", "show me past projects or clients", "how experienced is your agency", "what is skyvellia", "who are you", "are you a new company", "who have you worked with before"]],
-  ["Working with us", "It starts with a free 30-minute call about your plan. After that you get the scope, dates and price in writing before you decide anything.", ["how do we start", "what happens on the first call", "is the call free", "what are the next steps"]],
+const PASSAGES = [
+  ["About us", "Skyvellia is a new company, so we have no client projects to show yet. The concept designs and demos on this page are our own work.", ["do you have a portfolio", "show me past projects or clients", "how experienced is your agency", "what is skyvellia", "who are you", "are you a new company", "who have you worked with before"]],
+  ["Working with us", "It starts with a free 30-minute call about your project. After that you get the scope, dates and price in writing before you decide anything.", ["how do we start", "what happens on the first call", "is the call free", "what are the next steps"]],
   ["Price", "The price depends on the scope, so there is no list on this site. You get a written price after the free call, and we can start with one small piece.", ["how much does it cost", "what is the price of an app", "do you have packages or rates", "is it expensive", "what are your charges and fees"]],
   ["Time", "Timing depends on the scope. We plan a small first release, and put the dates in writing before work begins.", ["how long does it take", "how fast can you build it", "when will it be ready", "timeline and deadline", "when can you finish it", "how soon can it launch"]],
   ["AI services", "We build assistants that answer from your own documents using RAG, connect AI to your tools through MCP, and add language models to existing products.", ["can you build a chatbot", "what ai services do you offer", "do you work with llm and rag", "add artificial intelligence to my product"]],
@@ -250,6 +250,6 @@ export const PASSAGES = [
   ["Cloud and security", "Our team includes an AWS Certified Solutions Architect. We design, move and secure systems on AWS and Azure, and set up automatic releases.", ["are you aws certified", "can you migrate us to the cloud", "do you do devops and security", "our servers are slow"]],
   ["Apps and software", "We build web apps, mobile apps, SaaS products and custom software, with Go services, REST APIs and well-planned databases behind them.", ["do you make mobile apps", "which programming languages do you use", "can you build a saas product", "what tech stack do you use"]],
   ["UI/UX design", "We design the screens before we build them, as clickable versions you can try. You can also ask us for design only.", ["do you do ui ux design", "can you redesign my app", "can i hire you only for design", "do you use figma prototypes"]],
-  ["Your data on this page", "The planner and this search run inside your browser. What you type here is not sent to us unless you choose to send an enquiry.", ["do you store what i type", "is my data private", "where does my idea go", "is this safe"]],
+  ["Your data on this page", "The outline tool and this search run inside your browser. What you type here is not sent to us unless you choose to send an enquiry.", ["do you store what i type", "is my data private", "where does my idea go", "is this safe"]],
   ["Existing software", "We can work on software you already have: review it, fix what is slow, redesign screens or add features.", ["can you fix our existing app", "our old software needs new features", "can you take over from another developer", "maintain an existing project"]],
 ];
